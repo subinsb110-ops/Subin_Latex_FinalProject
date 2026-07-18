@@ -1,0 +1,21 @@
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Illustration of low, moderate, and high mental workload states and their behavioural consequences.}}{2}{figure.caption.7}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Representative raw EEG waveform segments under the workload conditions.}}{3}{figure.caption.8}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Electrode positions for the Emotiv EPOC headset. \blx@tocontentsinit {0}\cite {lim2018stew}}}{10}{figure.caption.10}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Example capture of electrode positions for the Emotiv EPOC headset.\blx@tocontentsinit {0}\cite {lim2018stew}}}{11}{figure.caption.11}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Overall architecture of the proposed EEGNet--Channel Attention--BiLSTM framework for mental workload classification.}}{12}{figure.caption.12}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Per-fold accuracy bar chart alongside a boxplot of accuracy spread across the five folds.}}{24}{figure.caption.40}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Confusion matrices for the proposed model: raw counts (left) and row-normalised (right).}}{26}{figure.caption.43}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces One-vs-rest ROC curves for the three workload classes.}}{27}{figure.caption.44}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces One-vs-rest precision-recall curves for the three workload classes.}}{27}{figure.caption.45}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Per-class precision, recall, and F1-score.}}{28}{figure.caption.46}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Validation accuracy and validation loss curves overlaid across all five folds.}}{28}{figure.caption.47}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Average Squeeze-and-Excitation channel-attention weights by true class.}}{29}{figure.caption.48}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Saliency map for a representative Low-workload window, alongside the raw signal of its three most salient channels.}}{30}{figure.caption.49}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Saliency map for a representative Mid-workload window, alongside the raw signal of its three most salient channels.}}{30}{figure.caption.50}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Saliency map for a representative High-workload window, alongside the raw signal of its three most salient channels.}}{31}{figure.caption.51}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces t-SNE projection of the learned 64-dimensional feature embedding, coloured by true workload class.}}{32}{figure.caption.52}%
+\addvspace {10\p@ }

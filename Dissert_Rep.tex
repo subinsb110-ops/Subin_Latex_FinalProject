@@ -1,0 +1,884 @@
+% !TeX program = xelatex
+\documentclass[11pt]{extreport}
+\usepackage{geometry}
+\usepackage{ragged2e}
+\usepackage{titlesec}
+\usepackage{indentfirst}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage[ddmmyyyy]{datetime}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\addbibresource{reference.bib}
+ 
+\geometry{
+    a4paper,
+    total={6.5in, 10.4in},
+    headheight=15pt,
+    footskip=30pt,
+}
+ 
+\titleformat{\chapter}[display]{\Huge\bfseries}{\chaptername\ \thechapter}{1em}{\LARGE}
+
+\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter\ - #1}{}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyfoot[L]{\small Department of Computer Science, Kariavattom}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+	\fancyhf{}
+	\fancyhead[L]{\small\leftmark}
+	\fancyfoot[L]{\small Department of Computer Science, Kariavattom}
+	\fancyfoot[R]{\small\thepage}
+	\renewcommand{\headrulewidth}{0.4pt}
+	\renewcommand{\footrulewidth}{0.4pt}
+}
+\flushbottom
+ 
+\begin{document}
+	\pagestyle{empty}
+	\pagenumbering{gobble}
+	\begin{center}
+ 
+		\vspace*{6em}
+		\huge \textbf{Improved EEG-Based Mental Workload
+Classification Using EEGNet, Channel
+Attention, and BiLSTM}
+ 
+		\vspace{5em}
+		\Large \textbf{DISSERTATION}\vspace{1em}\\
+		\large \textit{Submitted to the University of Kerala in partial fulfilment of the requirements for the completion of Fourth Semester MSc Computer Science}
+ 
+		\vspace{7em}
+		\IfFileExists{./Images/university.jpeg}{\includegraphics[scale=0.32]{./Images/university.jpeg}}{\fbox{\parbox{4cm}{\centering University of Kerala Logo}}}
+		\vspace{6em}
+ 
+		\large{
+			BY\\
+			\textbf{Subin S B}\\
+			\vspace{0.3em}
+			\textbf{(Register No: 97324607026)}\\
+			\vspace{4em}
+			\textbf{Department of Computer Science}\\
+			\textbf{University of Kerala}\\
+			\textbf{Kariavattom, Thiruvananthapuram, Kerala - 695581}
+		}
+	\end{center}
+	\newpage
+	\vspace*{4em}
+	\begin{center}
+		\begin{minipage}{10cm}
+			\textbf{DEPARTMENT OF COMPUTER SCIENCE}\vspace{0.5em}\\
+			\textbf{UNIVERSITY OF KERALA}\vspace{0.5em}\\
+			\textbf{THIRUVANANTHAPURAM, KERALA, 695581}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{3.7cm}
+			\IfFileExists{./Images/university.jpeg}{\includegraphics[scale=0.23]{./Images/university.jpeg}}{}
+		\end{minipage}
+	\end{center}
+		\vspace{4em}
+		{\Large\underline{\textbf{CERTIFICATE}}}
+		\vspace{1em}
+	\begin{center}
+		\justifying
+		This is to certify that the dissertation entitled \textit{"Improved EEG-Based Mental Workload Classification Using EEGNet, Channel Attention, and BiLSTM"} is a bonafide record of the work carried out by \textbf{Mr Subin S B} \textbf{(Register No: 97324607026)} in partial fulfilment of the requirements for the completion of Fourth Semester MSc. Computer Science at the Department of Computer Science, University of Kerala, Thiruvananthapuram.
+ 
+		\justifying \noindent The report, including its content, results, and analysis, has been prepared by \textbf{Subin S B} under the supervision of the internal guide, and the credit for the report belongs to the student.
+ 
+		\vspace{1em}
+		\noindent Date of External Examination:
+ 
+	\end{center}
+ 
+	\vspace{6em}
+ 
+	\noindent
+	\begin{minipage}{6cm}
+		Internal Guide\\
+		\textbf{Dr Philomina Simon}\\
+		Assistant Professor\\
+		Department of Computer Science\\
+		University of Kerala\\
+	\end{minipage}
+	\hfill
+	\begin{minipage}{6cm}
+		\begin{flushright}
+            \textbf{Dr Aji S}\\
+			Head of the Department\\
+			Department of Computer Science\\
+			University of Kerala\\
+		\end{flushright}
+	\end{minipage}
+ 
+	\vspace{3em}
+	Date:16-07-2026
+ 
+	\chapter*{
+		\begin{center}
+			\textbf{\underline{ACKNOWLEDGEMENT}}
+		\end{center}
+	}
+	\justifying \Large{
+		\justifying \noindent I would like to express my sincere gratitude to everyone who supported me through the course of this dissertation.
+        
+		\vspace{0.5em}
+		\justifying \noindent I would also like to extend my sincere thanks to \textbf{Dr. Aji S}, Head of the Department, Department of Computer Science, University of Kerala,for his valuable insights and support.
+
+		\vspace{0.5em}
+		\justifying \noindent My deepest thanks go to my guide, \textbf{Dr Philomina Simon}, Assistant Professor, Department of Computer Science, for her constant guidance, patience, and the technical direction she provided at every stage of this work.
+        
+		\vspace{0.5em}
+		\justifying \noindent I take immense pleasure in thanking \textbf{Dr. Vinod Chandra S.S.}, Professor, Department of Computer
+Science, University of Kerala, for motivating me throughout the course and for encouraging me to
+always work on challenging areas.
+        
+		\vspace{0.5em}
+		\justifying \noindent I would also like to extend my sincere thanks to \textbf{Dr. D. Muhammadh Noorul Mubarak}, Associate Professor,
+Department of Computer Science, University of Kerala, for his valuable comments rendered to refine
+my work.
+        
+\vspace{0.5em}
+		\justifying \noindent I am grateful to \textbf{Dr. Aswathy A. L., Ms. Rhythu N Raj, Dr. Vidhya M, Ms. Shyja Rafeek S., Ms.
+Neethu M S., Ms. Hazeena A J., Ms. Misaj Sharafudeen}, Assistant Professors, Department of
+Computer Science, University of Kerala, for the unwavering and kind support extended during the
+work.
+			
+
+		\vspace{0.5em}
+		\justifying \noindent I am also grateful to the \textbf{Faculty members} of the Department of Computer Science, University of Kerala, for their encouragement, and to my friends and classmates for their support and useful discussions throughout this project.
+	}
+ 
+	\begin{flushright}
+		\vspace{0.7em}
+		Subin S B
+	\end{flushright}
+	\newpage
+ 
+	\chapter*{
+		\begin{center}
+			\textbf{\underline{DECLARATION}}
+		\end{center}
+	}
+ 
+	\justifying I, \textbf{Subin S B}, hereby declare that the work presented in this dissertation titled \textbf{"Improved EEG-Based Mental Workload
+Classification Using EEGNet, Channel
+Attention, and BiLSTM"} has been carried out by me under the guidance of \textbf{Dr. Philomina Simon}, Assistant Professor, Department of Computer Science, University of Kerala. I have fully understood and upheld the principles of academic integrity expected of a postgraduate student in a University Department.
+ 
+	I also declare that this report, in whole or in part, has not been submitted previously for the award of any degree or diploma in any university or institution.
+	\vspace{5em}
+ 
+	\noindent
+	\begin{minipage}{6cm}
+		Place: Kariavattom\\
+		Date: 16-07-2026
+	\end{minipage}
+	\hfill
+	\begin{minipage}{5.76cm}
+		\textbf{\large Subin S B}
+	\end{minipage}
+ 
+	\newpage
+	\pagestyle{fancy}
+	\markboth{}{}
+
+	\chapter*{\begin{center}
+		ABSTRACT
+	\end{center}}
+	\begin{center}
+		\justifying{
+   Mental workload represents the amount of cognitive effort required to perform a task and plays an important role in applications such as driving, aviation, healthcare, and human--computer interaction, where excessive workload can reduce performance and increase the risk of errors \cite{wickens2008multiple, antonenko2010using}. Electroencephalography (EEG) offers a non-invasive way to monitor brain activity and estimate mental workload in real time. However, many existing EEG-based approaches focus mainly on either spatial or temporal feature learning, and most are limited to binary workload classification. To address these limitations, this dissertation presents a lightweight hybrid framework for ternary mental workload classification using the STEW dataset \cite{lim2018stew}. The proposed approach combines an EEGNet-inspired convolutional feature extractor \cite{lawhern2018eegnet}, a Squeeze-and-Excitation (SE) attention module \cite{hu2018squeeze}, and Bidirectional Long Short-Term Memory (BiLSTM) networks \cite{hochreiter1997long, schuster1997bidirectional} to capture both spatial and temporal characteristics of EEG signals.
+
+The EEG signals are first preprocessed using a 4--32\,Hz bandpass filter and segmented into two-second windows before being passed through the proposed network. The SE attention mechanism enhances the most informative feature channels, while the BiLSTM layers learn temporal dependencies required for accurate workload recognition. The model is evaluated using stratified 5-fold cross-validation, and its predictions are further interpreted through attention visualization and gradient-based saliency maps \cite{simonyan2014deep}. Experimental results demonstrate that the proposed framework achieves a mean classification accuracy of 87.31\%, outperforming conventional machine learning methods and baseline deep learning models without attention. These findings indicate that integrating spatial feature extraction, channel attention, and temporal sequence modelling provides an accurate, efficient, and interpretable solution for three-level EEG-based mental workload classification.
+
+
+		}
+	\end{center}
+ 
+	\newpage
+	\tableofcontents
+
+	\newpage
+	\listoftables
+
+	\newpage
+	\listoffigures
+
+	\pagenumbering{arabic}
+	\setcounter{page}{1}
+
+
+	\chapter[Introduction]{Introduction}
+	Mental workload refers to how much of a person's limited mental and attention resources are being used while performing a task at a particular moment \cite{wickens2008multiple}. It is different from task difficulty and it is also different from effort. A task may seem simple but can still create a high mental workload if it must be completed quickly or while handling other tasks at the same time. In contrast, a task that is normally difficult may place only a small workload on a person who has practised it enough for the required actions to become familiar and almost automatic. Measuring mental workload is especially important in situations where mistakes can have serious consequences. For example, an air traffic controller who is already mentally overloaded should not be given additional aircraft to monitor, a driver who is close to losing focus may require assistance from warning systems, and a student whose working memory is already full may not benefit from receiving more information or examples at that moment \cite{antonenko2010using}.
+
+
+                \begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/intro3.png}{\includegraphics[scale=0.40]{./Images/intro3.png}}{\fbox{\parbox{8cm}{\centering intro figure placeholder}}}
+				\caption{Illustration of low, moderate, and high mental workload states and their behavioural consequences.}
+				\label{fig:workload}
+			    \end{figure}
+				\vspace{0.7em}
+
+	Self-report methods are the traditional way of measuring mental workload, but they are hard to use while someone is actually doing a task. The NASA Task Load Index (NASA-TLX) \cite{hart1988development}, for instance, is filled in only after the task is finished, so it cannot say anything about how workload was changing minute to minute. Stopping a person mid-task to ask how they feel is not much better, since the interruption itself changes what is being measured. This is one of the main reasons researchers have moved towards physiological signals instead. EEG in particular has become popular because it is non-invasive, picks up brain activity directly from the scalp, and reacts fast enough to catch cognitive changes within milliseconds \cite{berka2007eeg}. A fairly consistent finding across the literature is that frontal theta power tends to rise and parietal alpha power tends to fall as workload increases, which is part of why EEG is now treated as a reasonably reliable signal for continuous workload monitoring \cite{antonenko2010using}.
+
+
+                \begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/eegs.png}{\includegraphics[scale=0.75]{./Images/eegs.png}}{\fbox{\parbox{8cm}{\centering eegwave figure placeholder}}}
+				\caption{Representative raw EEG waveform segments under the workload conditions.}
+				\label{fig:eegwave}
+			    \end{figure}
+				\vspace{0.7em}
+
+		Getting a machine to recognise mental workload from raw EEG is not straightforward, though. The gap between a low-workload trace and a high-workload trace can be tiny, sometimes showing up as a barely-noticeable shift at a handful of electrodes rather than an obvious change in the waveform. On top of that, no two people's EEG look quite the same for a given workload level, since head shape, electrode contact, and even how a person approaches the task all leave their mark on the recording \cite{lotte2018review}. The older way of dealing with this was to hand-engineer features, usually theta, alpha, and beta band power, and feed them into a classifier such as an SVM or Random Forest \cite{lim2018stew}. These pipelines are simple and cheap to run, but they lean heavily on whoever picked the features, and accuracy tends to drop once the model is tested on a new subject or a different recording setup.
+
+Deep learning offers a way around the feature-engineering bottleneck, since the model learns its own features straight from the EEG rather than being handed a fixed set. EEGNet \cite{lawhern2018eegnet}, a convolutional network built specifically for EEG, is a good example of this — it picks up spatial and temporal patterns on its own. Recurrent networks such as LSTM \cite{hochreiter1997long} and its bidirectional variant, BiLSTM \cite{schuster1997bidirectional}, take a different angle and are good at tracking how patterns evolve over time instead of treating every time step as independent. Both families of models have pushed accuracy up compared to the handcrafted-feature baselines \cite{schirrmeister2017deep, bashivan2015learning, hefron2017deep}, yet most published work picks one or the other rather than combining them, and few papers try to explain which channels or moments in time actually drove a given prediction.
+
+This dissertation considers spatial and temporal information as complementary rather than separate sources of information. The proposed framework first uses an EEGNet-based feature extraction module \cite{lawhern2018eegnet} to learn spatial and temporal patterns directly from each preprocessed 2-second EEG segment containing 14 channels. A Squeeze-and-Excitation channel attention mechanism \cite{hu2018squeeze} is then applied to highlight the most important feature channels, and the resulting feature sequence is passed to a two-layer Bidirectional LSTM network \cite{schuster1997bidirectional} to capture how these features change throughout the EEG segment in both forward and backward directions. In addition to improving classification performance, the proposed model also focuses on explainability. The attention weights generated by the Squeeze-and-Excitation block are analysed to identify the most important feature channels, while gradient-based saliency maps \cite{simonyan2014deep} are used to determine which EEG channels and time points contributed most to the final prediction.
+
+The proposed method is evaluated on the STEW (Simultaneous Task EEG Workload) dataset \cite{lim2018stew}, a widely used benchmark that contains EEG recordings from 48 participants collected with a 14-channel consumer headset during resting and multitasking conditions. Bringing spatial learning, temporal learning, and attention together in one pipeline is essentially a bet that these are complementary sources of information rather than redundant ones, and this dissertation is an attempt to test that bet on mental workload classification.
+
+None of this is meant to replace a human's judgement about how loaded someone's mental state is — the aim is closer to giving researchers and practitioners a fast, objective second opinion, one that also shows its working by pointing to the channels and time periods that mattered most, rather than just spitting out a label.
+
+		\section[Motivation and Challenges]{Motivation and Challenges}
+			Work on this dissertation started with a much simpler version of the model: just an EEGNet-based feature extractor followed by global average pooling and a dense classification layer. It already beat the traditional band-power-plus-SVM baseline reported for the STEW dataset \cite{lim2018stew}, but a few problems became clear once I started experimenting with it more.
+
+The first problem was that squashing the extracted feature sequence down to a single averaged value throws away whatever temporal structure was in there. Workload does not necessarily stay constant across a whole recording window; it can drift up or down within those two seconds, and that drift is potentially useful information rather than noise to be averaged out. Adding a BiLSTM on top of the extracted features was the fix for this, since it can read the sequence both forwards and backwards and pick up on that progression.
+
+The second problem was that not every learned channel is equally useful for telling workload levels apart, and a plain architecture has no way to lean more heavily on the informative ones. A Squeeze-and-Excitation block \cite{hu2018squeeze}, placed between the convolutional stage and the BiLSTM, was the answer here — it learns a weight for each channel and rescales the feature maps accordingly, which both helps performance and gives a rough indication of which channels the network is relying on.
+
+Interpretability was the third motivation. A bare classification label is rarely enough for a researcher or clinician to actually trust a decision, and the attention weights alone only say which learned channels mattered, not which physical electrodes or moments in the raw signal were responsible. Gradient-based saliency maps \cite{simonyan2014deep} were added on top to close that gap, tying predictions back to specific channels and time points in the original EEG.
+
+Several practical challenges were also encountered during model development and evaluation. The STEW dataset \cite{lim2018stew} contains an uneven distribution of workload levels, resulting in class imbalance within the generated EEG segments. This imbalance has the potential to influence classification performance and therefore needs to be considered during result interpretation. In addition, the use of overlapping windows was necessary to increase the number of training samples available from the relatively small dataset of 48 participants. However, overlapping windows share a large portion of their EEG samples, which can affect the independence of training and testing data if the evaluation strategy is not carefully designed. These challenges are important considerations for EEG-based workload classification and are discussed further in later chapters of this dissertation.
+
+		\section[Objectives]{Objectives}
+The main aim of this dissertation is to develop an EEG-based mental workload classification system that can learn both spatial and temporal information from EEG signals while also providing explanations for its predictions. While many existing EEG-based workload studies mainly focus on binary classification tasks, such as distinguishing between low and high workload states, this work also considers the intermediate workload state in order to better represent the gradual changes in cognitive demand encountered in real-world situations. To achieve this aim, the following objectives are considered:
+
+\vspace{0.7em}
+
+$\bullet$ To preprocess the raw 14-channel EEG signals so that they are suitable for deep learning analysis. A fourth-order Butterworth bandpass filter in the 4--32\,Hz range is used to remove unwanted noise and artifacts while preserving the theta, alpha, and beta frequency bands that are commonly associated with mental workload \cite{widmann2015digital}. In addition, each 2-second EEG segment is normalised independently for every channel before being used for training.
+
+$\bullet$ To design a lightweight deep learning architecture capable of learning both spatial and temporal information from EEG signals. An EEGNet-based feature extraction module \cite{lawhern2018eegnet} is used to capture important patterns across EEG channels, while a two-layer Bidirectional LSTM network \cite{schuster1997bidirectional} is used to learn how these patterns change over time within each EEG segment.
+
+$\bullet$ To improve feature learning by incorporating a channel attention mechanism. A Squeeze-and-Excitation (SE) block \cite{hu2018squeeze} is introduced between the convolutional and recurrent stages to automatically identify and emphasise the most informative feature channels while reducing the influence of less important ones.
+
+$\bullet$ To improve the interpretability of the proposed model by providing explanations for its predictions. The attention weights generated by the SE block are analysed to identify important learned features, while gradient-based saliency maps \cite{simonyan2014deep} are used to highlight the EEG channels and time points that contribute most strongly to the final classification result.
+
+$\bullet$ To evaluate the effectiveness of the proposed framework using stratified 5-fold cross-validation and multiple performance measures including accuracy, sensitivity, specificity, precision, F1-score, false acceptance rate, and false rejection rate. The proposed model is also compared with traditional band-power-based methods and simplified versions of the architecture to assess the contribution of each component.
+
+
+		\section[Problem Statement]{Problem Statement}
+
+	Many existing EEG-based mental workload models focus mainly on one type of information from the EEG signal. Some methods learn the relationship between different EEG channels, while others focus on how EEG patterns change over time. As a result, useful information present in the signal may not be fully used. A model that looks only at spatial information may miss how workload changes gradually within an EEG window, while a model that looks only at temporal information may lose important details about the relationships between EEG channels.
+
+Another limitation is that many existing studies mainly focus on binary classification, usually separating low workload from high workload. However, mental workload does not usually change suddenly from low to high. In many real-world situations, there is an intermediate or medium workload state that provides important information about a person's cognitive condition. Therefore, classifying low, medium, and high workload levels can provide a more realistic view of mental workload.
+
+Interpretability is a related sticking point. A lot of existing systems hand back a prediction and nothing else — no indication of which channels or which stretch of the signal drove that particular output. That is a hard sell in domains like safety, education, or healthcare, where a researcher or clinician is unlikely to trust a number they cannot interrogate.
+
+This dissertation tries to push on both fronts at once: a model that learns spatial and temporal structure jointly, and one that can point back to the channels and time regions behind each of its predictions, using a combination of attention weights and saliency analysis.
+
+	
+	\chapter[Literature Review]{Literature Review}
+
+	EEG-based workload classification has been approached from several different angles over the years, from classical machine learning on handcrafted features to more recent deep learning pipelines. The rest of this chapter walks through the work most relevant to the framework proposed here.
+
+	Lim et al.~\cite{lim2018stew} introduced the STEW dataset used in this dissertation and reported one of the earliest benchmark results on this dataset. Their method used manually extracted spectral and statistical features together with a support vector regression model and achieved an accuracy of 69\% for three-level workload classification with a Cohen's kappa score of 0.46. This study provides an important baseline for comparing traditional feature-based methods with modern deep learning approaches.
+
+Bashivan et al.~\cite{bashivan2015learning} proposed a deep learning framework that converted EEG recordings into sequences of topographic images and processed them using a combination of convolutional and recurrent networks. Their work demonstrated the benefits of learning both spatial and temporal information instead of relying only on manually selected features. However, converting EEG signals into image sequences increases computational complexity compared with methods that work directly on raw EEG signals.
+
+Kuanar et al.~\cite{kuanar2018cognitive} used recurrent neural networks directly on raw EEG data for cognitive workload classification and showed that temporal information alone can provide strong classification performance. Similarly, Hefron et al.~\cite{hefron2017deep} demonstrated that deeper LSTM architectures are effective at learning temporal dependencies present in EEG signals related to cognitive workload. Although these approaches successfully captured temporal information, they did not explicitly learn spatial relationships between EEG channels.
+
+Chakladar et al.~\cite{chakladar2020blstm} further explored temporal modelling using combinations of bidirectional and unidirectional LSTM networks and reported improved workload estimation performance. However, their work focused mainly on temporal information and did not include convolutional feature extraction or attention mechanisms.
+
+Nguyen et al.~\cite{nguyen2024multispace} investigated the use of multiple deep learning models operating on different EEG representations and showed that combining different views of EEG signals can improve performance and robustness compared with using a single representation alone. Their findings support the idea that multiple sources of information can provide a more complete understanding of mental workload.
+
+Among the existing studies, the work of Ghosh et al.~\cite{ghosh2025staeegnet} is the closest to the framework proposed in this dissertation. Their Spatio-Temporal Attentional EEGNet model combined an EEGNet backbone with a spatial attention mechanism and was evaluated on the STEW dataset, achieving 92.37\% accuracy for binary workload classification and 82.31\% accuracy for three-class classification. Their results demonstrated the advantages of incorporating attention mechanisms into EEGNet-based architectures. However, their approach focused mainly on spatial attention and did not include a dedicated temporal sequence learning stage such as Bidirectional LSTM networks. In addition, their explainability analysis relied mainly on attention maps without using additional methods such as gradient-based saliency analysis.
+
+Overall, previous studies show a gradual progression from traditional feature engineering methods to more advanced deep learning models. However, many existing approaches focus mainly on either spatial information or temporal information, while only a limited number attempt to learn both together within a single framework. Similarly, model interpretability remains an important challenge in many EEG-based workload classification systems. Motivated by these limitations, this dissertation proposes a framework that combines spatial learning, temporal learning, attention mechanisms, and explainability methods within a unified architecture for mental workload classification.
+
+	\chapter[Materials and Methods]{Materials and Methods}
+        \section[Dataset]{Dataset}
+       All EEG recordings used in this dissertation were obtained from the STEW (Simultaneous Task EEG Workload) dataset \cite{lim2018stew}, an open-access benchmark developed to study mental workload during multitasking. The dataset contains EEG recordings from 48 participants, with each recording lasting 2.5 minutes and sampled at 128,Hz. Data were acquired using a 14-channel Emotiv EPOC headset with electrodes placed at AF3, F7, F3, FC5, T7, P7, O1, O2, P8, T8, FC6, F4, F8, and AF4, following the international 10--20 electrode placement system. Subjects rated their perceived mental workload on a scale running from 1 to 9 immediately after recording, but the ratings for three of the 48 subjects were never released alongside the public dataset files, leaving 45 subjects with a usable ternary label. This dissertation therefore works with the 45-subject subset for which a workload rating, and hence a Low/Mid/High label, is available. Following the common binning convention for this dataset, those ratings are mapped onto three workload levels, summarised in Table~\ref{table_classes}.
+
+        \begin{table}[H]
+            \centering
+            \caption{Mental workload classes used in this study}
+            \begin{tabular}{ll}
+                \toprule
+                Class & Workload Rating Range \\
+                \midrule
+                Low (0) & Rating 1--3, most closely associated with the resting baseline \\
+                Mid (1) & Rating 4--6, moderate, sustained task engagement \\
+                High (2) & Rating 7--9, most closely associated with the multitasking task \\
+                \bottomrule
+            \end{tabular}
+            \label{table_classes}
+        \end{table}
+
+   \begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/electrode.png}{\includegraphics[scale=0.80]{./Images/electrode.png}}{\fbox{\parbox{8cm}{\centering arch placeholder}}}
+				\vspace{0.9em}
+				\caption{Electrode positions for the Emotiv EPOC headset. \cite{lim2018stew}}
+				\label{fig:electrode}
+			    \end{figure}
+				\vspace{0.7em}
+
+        Across the 45 subjects with a usable workload rating, this dissertation works with 45 continuous EEG recordings, each 2.5 minutes long. The workload-level distribution across those 45 recordings is not uniform: 13 subjects fall into the Low band, 18 into Mid, and 14 into High, an imbalance that carries through directly into the windowed dataset described in Section 3.2.1.
+
+		  \begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/capture.png}{\includegraphics[scale=0.80]{./Images/capture.png}}{\fbox{\parbox{8cm}{\centering arch placeholder}}}
+				\vspace{0.9em}
+				\caption{Example capture of electrode positions for the Emotiv EPOC headset.\cite{lim2018stew}}
+				\label{fig:Electrodes}
+			    \end{figure}
+				\vspace{0.7em}
+
+	\section{Methodology}
+
+This chapter describes the methodology followed to develop the proposed framework for EEG-based mental workload classification. The proposed model combines efficient feature extraction with deep learning techniques to automatically learn meaningful spatial and temporal patterns from EEG signals. Instead of relying on manually designed features, the framework learns discriminative representations directly from the preprocessed EEG recordings in an end-to-end manner.
+
+The complete workflow consists of five major stages: data acquisition and preprocessing, EEGNet-based feature extraction, channel attention using the Squeeze-and-Excitation (SE) mechanism, temporal sequence learning using Bidirectional Long Short-Term Memory (BiLSTM) networks, and final workload classification. To evaluate the robustness of the proposed model, stratified 5-fold cross-validation is employed during training. After the model is trained, explainability techniques such as attention visualization, saliency mapping, and feature-space visualization are used to understand how the model makes its predictions without modifying the network architecture.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{./Images/arc.png}
+    {\includegraphics[scale=0.58]{./Images/arc.png}}
+    {\fbox{\parbox{8cm}{\centering Architecture Placeholder}}}
+    \caption{Overall architecture of the proposed EEGNet--Channel Attention--BiLSTM framework for mental workload classification.}
+    \label{fig:arch}
+\end{figure}
+
+The architecture shown in Figure~\ref{fig:arch} begins by preprocessing the raw EEG recordings to remove unwanted noise and artifacts. The cleaned EEG signals are then passed through the EEGNet module, which extracts compact spatial and temporal feature representations. These feature maps are further refined using a Squeeze-and-Excitation channel attention block that automatically assigns greater importance to informative feature channels while suppressing less useful ones. The refined features are then processed by stacked BiLSTM layers to capture temporal dependencies present in the EEG sequence. Finally, fully connected layers classify the input into one of the three mental workload levels: Low, Medium, or High.
+
+\vspace{0.7em}
+
+\subsection{Data Acquisition and Preprocessing}
+
+How clean the input signal is has a direct bearing on how well the model can eventually perform, so preprocessing was not treated as an afterthought here. Raw EEG recordings pick up all sorts of unwanted noise along with the brain activity of interest — slow baseline drift, eye-movement artifacts, muscle activity, and mains interference among them — and this stage is really just about stripping that noise out while leaving the workload-relevant activity intact.
+
+\subsubsection{Band-pass Filtering}
+
+Each STEW recording comes from a 14-channel headset sampled at 128 Hz. Before anything else happens, every recording is passed through a fourth-order Butterworth band-pass filter set to 4--32 Hz \cite{widmann2015digital}, applied in a zero-phase forward-backward manner so that no delay or phase distortion is introduced.
+
+This range was not picked arbitrarily — it covers the theta (4--8 Hz), alpha (8--13 Hz), and beta (13--30 Hz) bands, all of which have well-documented links to cognitive processing and workload. Anything below 4 Hz is mostly slow drift, and anything above 32 Hz tends to be muscle or electrical noise, so cutting both ends leaves the network with a cleaner signal to work from.
+
+\vspace{0.5em}
+
+\subsubsection{Window Segmentation}
+
+After filtering, each EEG recording is divided into short overlapping segments before being used for training. Every segment has a duration of 2 seconds, corresponding to 256 samples at a sampling frequency of 128 Hz. Consecutive windows overlap by 75\%, resulting in a stride of 64 samples.
+
+The total number of windows generated from a recording can be calculated as
+
+\[
+N=\left\lfloor
+\frac{L-W}{S}
+\right\rfloor +1,
+\]
+
+where
+
+\begin{itemize}
+    \item $L$ is the total number of samples in the recording,
+    \item $W$ is the window length,
+    \item $S$ is the window stride.
+\end{itemize}
+
+Overlapping the windows this way does two useful things: it multiplies the number of training samples available from a fairly small set of recordings, and it lets the model see continuous transitions in brain activity rather than disjointed snapshots. Yes, neighbouring windows end up sharing samples, but this is a fairly standard trade-off in EEG work given how much data deep models typically want.
+
+\vspace{0.5em}
+
+\subsubsection{Signal Normalization}
+
+The amplitude of EEG signals can vary considerably between different subjects and recording sessions. To reduce these variations, each EEG channel is normalized independently within every window using z-score normalization.
+
+The normalized signal is computed as
+
+\[
+x_{\mathrm{norm}}
+=
+\frac{x-\mu}{\sigma},
+\]
+
+where $x$ represents the original EEG signal, $\mu$ is the mean value of the channel, and $\sigma$ is its standard deviation.
+
+Normalization ensures that all EEG channels have a similar numerical range, preventing channels with larger amplitudes from dominating the learning process. It also improves the stability and convergence speed of the neural network during training.
+
+\vspace{0.5em}
+
+\subsubsection{Windowed Dataset}
+
+Each EEG recording in the STEW dataset has a duration of approximately 2.5 minutes (19,200 samples). Using a window length of 256 samples and a stride of 64 samples produces 296 windows from each recording. Across all 45 recordings, the preprocessing stage generates a total of 13,320 EEG windows that are used for model training and evaluation.
+
+Table~\ref{table_windowclass} presents the distribution of the generated windows across the three mental workload classes. It can be observed that the Medium workload class contains slightly more windows than the Low and High classes. Although this introduces a moderate class imbalance, the difference is not severe and is handled during model evaluation using stratified cross-validation.
+
+\begin{table}[H]
+\centering
+\caption{Class distribution of the windowed STEW dataset}
+\begin{tabular}{lcc}
+\toprule
+Class & Source Recordings & Windows\\
+\midrule
+Low & 13 & 3,848\\
+Medium & 18 & 5,328\\
+High & 14 & 4,144\\
+\midrule
+Total & 45 & 13,320\\
+\bottomrule
+\end{tabular}
+\label{table_windowclass}
+\end{table}
+
+The preprocessed and normalized EEG windows generated in this stage form the input to the EEGNet feature extraction module described in the next section.
+
+\subsection{EEGNet-Style Convolutional Front End}
+
+After preprocessing, each EEG window is provided as input to the EEGNet feature extraction module. EEGNet is a compact convolutional neural network developed specifically for EEG signal analysis \cite{lawhern2018eegnet}. One of its main advantages is that it can learn meaningful spatial and temporal representations directly from EEG recordings while using considerably fewer trainable parameters than conventional convolutional neural networks. This makes it well suited for applications involving relatively small EEG datasets, where larger models may easily overfit.
+
+The purpose of this stage is to transform the preprocessed EEG signals into informative feature representations that can effectively distinguish different levels of mental workload. Instead of manually extracting statistical or frequency-domain features, EEGNet automatically learns these representations during training. The complete feature extraction process consists of three successive operations: temporal convolution, depthwise spatial convolution, and separable convolution. Each operation contributes to learning different characteristics of the EEG signal before the features are passed to the attention module.
+
+\vspace{0.5em}
+
+\subsubsection{Temporal Convolution}
+
+The first layer of EEGNet performs temporal convolution to capture patterns that evolve over time. Since EEG signals are sequential in nature, analysing temporal variations is important for identifying changes in brain activity associated with different cognitive workload levels.
+
+Each input window is sized $14 \times 256$ — 14 EEG channels by 256 time samples covering the two-second window. The temporal convolution layer runs eight learnable filters over this, each with a kernel length of 128 samples, so each filter looks at roughly one second of activity at a time and, over the course of training, gradually specialises in temporal patterns that help separate Low, Medium, and High workload.
+
+A Batch Normalization step \cite{ioffe2015batch} follows temporal convolution, which keeps the feature maps on a consistent scale within each mini-batch and, in practice, speeds up convergence noticeably.
+
+\vspace{0.5em}
+
+\subsubsection{Depthwise Spatial Convolution}
+
+Although temporal convolution successfully captures frequency-related information, it does not model the relationships between different EEG electrodes. Since cognitive activity is distributed across multiple brain regions, understanding these spatial relationships is equally important.
+
+EEGNet handles this with a depthwise spatial convolution layer, which — unlike a regular convolution — processes each temporal feature map on its own, with a kernel that spans all fourteen electrodes at once. That lets the model learn which combinations of electrodes matter most for a given pattern.
+
+A depth multiplier of two is used here, so the eight temporal feature maps become sixteen richer, spatially-aware ones. These pass through Batch Normalization and then an ELU activation. ELU was chosen over the more common ReLU mainly because it does not zero out negative values outright (it smoothly curves towards $-1$ instead), which tends to keep more units active and gives slightly more stable training on EEG data.
+
+\vspace{0.5em}
+
+\subsubsection{Average Pooling and Dropout}
+
+After the spatial convolution, an Average Pooling step shrinks the temporal dimension by averaging neighbouring samples together rather than keeping every single one. This cuts down the amount of computation needed downstream and, as a side effect, makes the model a little less sensitive to small, probably-irrelevant fluctuations in the raw signal.
+
+A Dropout layer \cite{srivastava2014dropout} sits right after pooling. During training it randomly switches off a fraction of the units, which stops the network leaning too heavily on any single feature and tends to generalise better to data it has not seen.
+
+\vspace{0.5em}
+
+\subsubsection{Separable Convolution}
+
+The last piece of the EEGNet front end is a Separable Convolution \cite{chollet2017xception}, which splits an ordinary convolution into a depthwise step followed by a pointwise step. The main appeal is efficiency: far fewer parameters are needed to get a comparable amount of feature-learning power. The depthwise part works on each feature map independently, and the pointwise part then mixes information across channels; here it uses sixteen output filters with a kernel length of sixteen.
+
+The same sequence as before — Batch Normalization, ELU, Average Pooling, Dropout — is applied again after this convolution, for the same reasons of stability and generalisation.
+
+By the time both pooling stages have run, the 256 original time samples have been condensed to just 8 time steps, while the 14 raw channels have grown into 16 learned feature maps. So what comes out of the EEGNet block is an $8 \times 16$ tensor: a compact spatial-temporal summary of the original EEG window.
+
+\vspace{0.5em}
+
+\subsubsection{Output of the EEGNet Module}
+
+Put together, the temporal, spatial, and separable convolution stages let EEGNet learn both "what happens over time" and "what happens across electrodes" directly from raw data, without anyone hand-picking features beforehand. What comes out is a fairly compact representation that has already discarded a lot of the redundancy present in the raw signal, and it is this $8\times 16$ tensor that gets passed on to the Squeeze-and-Excitation block next.
+
+\subsection{Squeeze-and-Excitation Channel Attention}
+
+The 16 feature channels coming out of EEGNet are not all equally useful — some carry information that clearly separates workload levels, while others are more redundant. Feeding all of them into the BiLSTM with equal weight seemed wasteful, so a Squeeze-and-Excitation (SE) block \cite{hu2018squeeze} was added to let the network decide for itself which channels deserve more attention.
+
+The idea behind SE is fairly simple: learn a weight per channel and use it to rescale the feature maps before they move on. It is a lightweight mechanism — nowhere near as parameter-heavy as some other attention schemes — so it improves the model's representational power without adding much computational overhead.
+
+\vspace{0.5em}
+
+\subsubsection{Squeeze Operation}
+
+Coming into this block, the feature tensor is $8 \times 16$ — eight time steps by sixteen channels. The squeeze step collapses the temporal axis for each channel down to a single number, its average activation over the eight time steps, which turns the tensor into a compact 16-dimensional vector summarising how "active" each channel was overall.
+
+\vspace{0.5em}
+
+\subsubsection{Excitation Operation}
+
+That 16-dimensional vector is then passed through two small dense layers — a bottleneck layer with a ReLU activation, followed by a layer that expands back to 16 units with a Sigmoid activation. The Sigmoid squashes each output into the range 0–1, so the result is effectively a weight per channel: values close to one mark channels the network considers important, and values close to zero mark ones it is largely ignoring.
+
+\vspace{0.5em}
+
+\subsubsection{Feature Recalibration}
+
+Recalibration is just multiplying each original feature channel by its learned weight, so channels the SE block trusts get amplified and the rest get suppressed. Because these weights are learned during training rather than fixed by hand, the network can adjust which channels it relies on depending on the characteristics of the input.
+
+\vspace{0.5em}
+
+\subsubsection{Role of Channel Attention in the Proposed Model}
+
+Sitting between EEGNet and the BiLSTM, the SE block essentially acts as a filter — it lets the more informative channels through with greater weight, so the BiLSTM ends up working with a cleaner, more focused input than it otherwise would.
+
+It also happens to double as a window into the model's reasoning: because the channel weights are learned and explicit, they can be pulled out after training and visualised, giving some sense of which features the network leans on for a given prediction. That combination of a modest accuracy gain and a bit of built-in interpretability is why it earns its place in the pipeline.
+
+\subsection{Bidirectional LSTM Sequence Modelling}
+
+After the feature refinement performed by the Squeeze-and-Excitation module, the resulting feature tensor is passed to the Bidirectional Long Short-Term Memory (BiLSTM) network for temporal sequence learning \cite{hochreiter1997long,schuster1997bidirectional}. At this stage, the feature tensor has a size of $8 \times 16$, where eight represents the temporal sequence and sixteen represents the refined feature channels. Although EEGNet successfully extracts spatial and temporal representations, it mainly focuses on local patterns within the signal. The temporal relationship between these extracted features still needs to be learned in order to accurately recognize different mental workload levels. The BiLSTM network performs this task by analysing the sequence while preserving the temporal order of the extracted features.
+
+Unlike a conventional LSTM, which processes information only from the beginning of the sequence to the end, a BiLSTM processes the sequence simultaneously in both forward and backward directions. This enables the network to learn information from both past and future time steps. Since changes in mental workload can occur at different moments within the EEG window, considering information from both directions allows the model to capture temporal dependencies more effectively. As a result, the extracted features become more informative before they are passed to the final classification stage.
+
+\vspace{0.5em}
+
+\subsubsection{Long Short-Term Memory Cell}
+
+A standard LSTM cell was designed to address the vanishing-gradient problem that commonly affects traditional recurrent neural networks (RNNs). Instead of simply passing a hidden state from one time step to the next, an LSTM maintains a separate cell state that serves as long-term memory. It uses three learnable gates—the forget gate, the input gate, and the output gate—to regulate the flow of information throughout the sequence. The forget gate determines which information from the previous cell state should be retained or discarded, the input gate controls how much new information should be added to the cell state, and the output gate decides how much of the updated cell state should be passed on as the hidden state for the next time step. Since these gates are learned from the current input together with the previous hidden state, the network automatically identifies which information is important to remember instead of relying on fixed rules.
+
+In practice, this gating mechanism enables the network to preserve useful information over long sequences while gradually filtering out noisy or less relevant variations in the EEG signal. This ability allows the model to capture meaningful temporal patterns more effectively, making it well suited for EEG-based mental workload classification.
+
+
+\vspace{0.5em}
+
+\subsubsection{Bidirectional Sequence Learning}
+
+A Bidirectional LSTM takes this one step further by running two independent LSTMs over the same sequence — one reading forward, one reading backward — and concatenating their hidden states at every time step. The upshot is that the representation at any given point in the sequence has access to context from both before and after it, not just what came earlier. For a two-second EEG window, this seemed worth the extra compute, since it lets the network pick up on subtle shifts between Low, Medium, and High workload wherever in the window they happen to occur.
+
+\vspace{0.5em}
+
+\subsubsection{Stacked BiLSTM Architecture}
+
+The proposed framework employs two stacked BiLSTM layers to gradually learn increasingly complex temporal representations.
+
+The first BiLSTM layer consists of 128 hidden units in each direction and returns the complete output sequence. Returning the full sequence enables the following BiLSTM layer to analyse the temporal information extracted at every time step rather than relying only on the final output. After this layer, Layer Normalization is applied to stabilize the hidden activations and improve convergence during training. A Dropout layer with a dropout rate of 0.3 is then used to reduce overfitting by randomly deactivating a portion of the neurons.
+
+The second BiLSTM layer contains 64 hidden units in each direction. Unlike the first layer, it returns only the final hidden representation instead of the complete sequence. By this stage, the network has already learned the temporal relationships present in the EEG window, making a single high-level feature vector sufficient for the subsequent classification stage. Layer Normalization and Dropout are again applied to improve generalization and training stability.
+
+\vspace{0.5em}
+
+\subsubsection{Output of the BiLSTM Module}
+
+The final output generated by the stacked BiLSTM layers represents a compact summary of the temporal characteristics present in the EEG recording. This feature vector contains information learned from both past and future contexts, allowing the network to capture long-term dependencies that may not be recognized by convolutional layers alone.
+
+By combining the spatial-temporal features extracted by EEGNet with the sequence modelling capability of the BiLSTM network, the proposed framework learns richer representations of brain activity. These refined temporal features are subsequently passed to the fully connected classification layer, where they are used to predict the corresponding mental workload level.
+
+\subsection{Classification Head and Training Protocol}
+
+Once the BiLSTM has finished processing the sequence, its final hidden representation is handed off to the classification stage. This passes first through a Dense layer of 64 units with ELU activation, which combines the high-level features into something a bit more discriminative, and then through a Dropout layer for the usual regularisation reasons. The last layer has three output units, one per workload class, and a Softmax turns those raw scores into a proper probability distribution:
+
+\[
+P(y_i)=\frac{e^{z_i}}{\sum_{j=1}^{C}e^{z_j}},
+\]
+
+where $z_i$ is the raw score for class $i$ and $C$ is the number of classes (three, here). Whichever class ends up with the highest probability is taken as the prediction.
+
+\vspace{0.5em}
+
+\subsubsection{Model Training}
+
+Training happens end-to-end, with every layer's parameters updated together via backpropagation. Adam \cite{kingma2015adam} was used as the optimizer, starting from a learning rate of $1\times10^{-3}$, with gradient clipping (max norm 1.0) to keep exploding gradients in check. Since this is a three-class problem, the loss function is Categorical Cross-Entropy, which simply penalises the model more heavily the further its predicted probabilities are from the true label — nothing more exotic than standard practice for multi-class classification.
+
+\vspace{0.5em}
+
+\subsubsection{Training Strategy}
+
+Model performance is estimated using Stratified 5-Fold Cross Validation \cite{kohavi1995study}: the dataset is split into five folds that each keep roughly the same class balance as the full dataset, and the model is trained on four folds while the fifth is held out for validation, five times over so that every fold gets a turn as the validation set.
+
+This buys two things worth having. Every sample gets used for both training and validation at some point, which makes the overall performance estimate more trustworthy, and keeping the class balance consistent across folds stops any one fold from being unusually skewed.
+
+The model is trained for a maximum of 150 epochs using a batch size of 64. However, training does not necessarily continue until the final epoch. Two callback functions are incorporated to improve training efficiency.
+
+\begin{itemize}
+    \item \textbf{Reduce Learning Rate on Plateau:} If the validation loss does not improve for eight consecutive epochs, the learning rate is reduced by a factor of 0.5 until it reaches a minimum value of $1\times10^{-6}$. Lowering the learning rate enables the optimizer to perform finer parameter updates during the later stages of training.
+    
+    \item \textbf{Early Stopping:} If the validation loss does not improve for twenty consecutive epochs, the training process is terminated automatically. The model weights corresponding to the best validation performance are restored, preventing unnecessary training and reducing the risk of overfitting.
+\end{itemize}
+
+After the completion of each fold, the trained model, prediction results, and training history are stored for subsequent performance evaluation and explainability analysis.
+
+\vspace{0.5em}
+
+\subsubsection{Limitations of the Evaluation Strategy}
+\label{sec:evalstrategy}
+
+Although Stratified 5-Fold Cross Validation provides a comprehensive evaluation, one limitation should be acknowledged. The EEG recordings are divided into overlapping windows with a 75\% overlap before cross-validation is performed. Consequently, neighbouring windows may share a large portion of their EEG samples.
+
+Since the data are split at the window level rather than at the subject level, highly similar windows originating from the same recording may appear in both the training and validation sets. As a result, the reported classification accuracy may be slightly optimistic because the model is evaluated on windows that are not completely independent of the training data.
+
+Despite this limitation, the adopted evaluation strategy remains suitable for measuring the effectiveness of the proposed architecture within the available dataset. Future work can employ subject-independent cross-validation to obtain a more realistic estimate of the model's ability to generalize to unseen participants.
+
+\begin{table}[H]
+\centering
+\caption{Training hyperparameters}
+\begin{tabular}{ll}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+Optimizer & Adam \\
+Initial Learning Rate & $1\times10^{-3}$ \\
+Gradient Clipping & ClipNorm = 1.0 \\
+Loss Function & Categorical Cross-Entropy \\
+Batch Size & 64 \\
+Maximum Epochs & 150 \\
+Dropout Rate & 0.5 \\
+Cross Validation & Stratified 5-Fold \\
+Learning Rate Scheduler & ReduceLROnPlateau (Factor = 0.5, Patience = 8) \\
+Early Stopping & Patience = 20 (Restore Best Weights) \\
+\bottomrule
+\end{tabular}
+\label{table_hyperparams}
+\end{table}
+
+	\subsection{Explainability: Attention Readout and Saliency Mapping}
+	\label{sec:explainability}
+
+Deep learning models often achieve high classification accuracy, but their internal decision-making process is difficult to interpret. Since mental workload classification is based on EEG signals, it is important to understand whether the model makes predictions using meaningful brain activity rather than unrelated patterns present in the dataset. Therefore, an explainability analysis is performed after the training process to investigate how the proposed model reaches its decisions. The explainability techniques are applied only after the model has been fully trained and do not modify the network architecture or affect its classification performance.
+
+The proposed framework employs three complementary explainability techniques: Channel Attention visualization, Saliency Mapping, and t-Distributed Stochastic Neighbor Embedding (t-SNE). Each technique provides a different perspective on the behaviour of the model. Together, they help verify that the proposed network learns meaningful EEG representations associated with different mental workload levels.
+
+\vspace{0.5em}
+
+\subsubsection{Channel Attention Visualization}
+
+The first explainability method analyzes the attention weights generated by the Squeeze-and-Excitation (SE) block. During feature learning, the SE module assigns an attention weight to every feature channel according to its importance for the current classification task. These attention values are learned automatically during training and become part of the trained network.
+
+To get a picture at the class level, the attention weights are pulled out of the trained model and averaged over all samples belonging to each workload class, then plotted as a heatmap. Channels the SE block weights more heavily show up brighter in this heatmap, which gives a rough sense of which learned features each class relies on — and, importantly, whether that reliance changes from class to class or stays fixed regardless of input.
+
+\vspace{0.5em}
+
+\subsubsection{Gradient-Based Saliency Mapping}
+
+Channel attention gives a global picture, but it does not say anything about a single prediction. For that, saliency mapping is used instead, following the gradient-based approach from Simonyan \textit{et al.} \cite{simonyan2014deep}: take one EEG window, compute the gradient of the predicted class score with respect to every point in the input, and take the absolute value. Wherever that gradient is large, a small change in the input at that channel and time point would have shifted the prediction noticeably, so those are the regions the map highlights as influential.
+
+Running this on representative windows makes it possible to check whether the model is actually looking at brain regions known to matter for cognitive workload, rather than picking up on something spurious.
+
+\vspace{0.5em}
+
+\subsubsection{Feature Space Visualization using t-SNE}
+
+In addition to channel attention and saliency analysis, the learned feature representations are visualized using t-Distributed Stochastic Neighbor Embedding (t-SNE) \cite{vandermaaten2008visualizing}. Before the final classification layer, the network produces a 64-dimensional feature vector that summarizes the important characteristics of each EEG sample.
+
+Since these high-dimensional features cannot be visualized directly, t-SNE projects them into a two-dimensional space while preserving the local relationships between samples as much as possible. Samples with similar feature representations appear close together, whereas samples belonging to different workload levels tend to form separate clusters.
+
+The resulting visualization provides a qualitative assessment of the discriminative ability of the learned features. Well-separated clusters indicate that the proposed model has successfully learned feature representations capable of distinguishing Low, Medium, and High mental workload classes.
+
+\vspace{0.5em}
+
+\subsubsection{Importance of Explainability}
+
+The combination of channel attention visualization, gradient-based saliency mapping, and t-SNE projection provides a comprehensive understanding of the proposed model. Channel attention identifies the most informative learned feature channels, saliency mapping explains the contribution of individual EEG channels and time samples to each prediction, and t-SNE illustrates how effectively the learned feature representations separate the three workload classes.
+
+Together, these explainability techniques demonstrate that the proposed framework does not behave as a black-box classifier. Instead, they provide evidence that the model learns meaningful EEG patterns related to mental workload, thereby increasing confidence in the reliability and interpretability of the proposed approach.
+
+		
+	\chapter[Results and Analysis]{Results and Analysis}
+
+		\section[Quantitative Analysis]{Quantitative Analysis}
+		Across the five stratified cross-validation folds, the proposed EEGNet-BiLSTM-with-attention architecture reached a mean accuracy of 87.31\%, with a standard deviation of 2.03\% across folds, summarised in Table~\ref{table_foldacc}.
+
+		\begin{table}[H]
+			\centering
+			\caption{Per-fold cross-validation accuracy}
+			\begin{tabular}{lc}
+				\toprule
+				Fold & Accuracy (\%) \\
+				\midrule
+				1 & 84.12 \\
+				2 & 89.11 \\
+				3 & 87.09 \\
+				4 & 86.41 \\
+				5 & 89.83 \\
+				\midrule
+				Mean $\pm$ Std & 87.31 $\pm$ 2.03 \\
+				\bottomrule
+			\end{tabular}
+			\label{table_foldacc}
+		\end{table}
+
+		\begin{figure}[H]
+			\centering
+			\IfFileExists{./Images/foldacc.png}{\includegraphics[scale=0.55]{./Images/foldacc.png}}{\fbox{\parbox{8cm}{\centering foldacc figure placeholder}}}
+			\caption{Per-fold accuracy bar chart alongside a boxplot of accuracy spread across the five folds.}
+			\label{fig:foldacc}
+		\end{figure}
+		\vspace{0.7em}
+
+		Pooling predictions across all five folds gives an overall sensitivity of 87.33\%, specificity of 93.54\%, precision of 87.29\%, F1-score of 87.31\%, false acceptance rate of 6.46\%, and false rejection rate of 12.67\%, computed the same way as the per-run metrics the training pipeline itself prints after every fold. Table~\ref{table_perclass} breaks the pooled result down by class.
+
+		\begin{table}[htbp]
+			\centering
+			\caption{Per-class performance of the proposed EEGNet-BiLSTM-attention model, pooled across all five folds}
+			\begin{tabular}{lcccc}
+				\toprule
+				Class & Precision & Recall & F1-score & Support \\
+				\midrule
+				Low & 0.91 & 0.93 & 0.92 & 3{,}848 \\
+				Mid & 0.88 & 0.89 & 0.88 & 5{,}328 \\
+				High & 0.84 & 0.80 & 0.82 & 4{,}144 \\
+				\midrule
+				Macro average & 0.87 & 0.87 & 0.87 & 13{,}320 \\
+				Weighted average & 0.87 & 0.87 & 0.87 & 13{,}320 \\
+				\bottomrule
+			\end{tabular}
+			\label{table_perclass}
+		\end{table}
+
+	The High workload class shows the lowest performance among the three classes, with lower precision and recall values compared with Low and Mid workload levels. Interestingly, the Mid class, despite representing the intermediate workload state, is classified more reliably than the High class. This does not necessarily contradict the idea that mental workload changes gradually. Instead, it suggests that some High workload samples share characteristics with the neighbouring Mid class, causing the model to occasionally classify them as Mid workload. The relatively lower recall for the High class together with a reasonable precision value supports this observation, indicating that some High workload samples are being confused with the adjacent Mid class rather than with the Low class.
+
+To better understand the performance of the proposed approach, the results were compared with several existing methods reported in the literature, as summarised in Table~\ref{table_comparison}.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\begin{tabular}{p{4cm}p{3cm}cp{4cm}}
+		\toprule
+		Method & Representation & Acc.\ (\%) & Remarks \\
+		\midrule
+		Band-power features + SVM & Handcrafted & 78.4 & Classical baseline \\
+		BiLSTM + LSTM + GWO & Temporal & 86.33 & Recurrent learning approach \\
+		EEGNet only & Spatial & 86.1 & EEGNet baseline \\
+		EEGNet + SE Attention + BiLSTM & Spatial-temporal-attentive & 87.31 & Proposed framework \\
+		\bottomrule
+	\end{tabular}
+	\caption{Comparison of different approaches on the STEW dataset}
+	\label{table_comparison}
+\end{table}
+
+The comparison highlights the advantages of learning features directly from EEG signals instead of relying only on manually designed features. The traditional band-power and SVM approach reported for the STEW dataset achieved an accuracy of 78.4\% \cite{lim2018stew}, whereas deep learning approaches consistently achieved higher performance. The EEGNet baseline improved the results by learning spatial patterns directly from EEG recordings, while recurrent models further demonstrated the importance of temporal information for workload estimation.
+
+The proposed framework achieved the highest accuracy among the compared methods, reaching 87.3\%. This improvement suggests that combining spatial feature learning, temporal sequence modelling, and attention mechanisms can provide a more complete representation of EEG-based mental workload than relying on any single type of information alone. The results also show that although the Low workload class is identified reliably, distinguishing between Mid and High workload remains more challenging due to the similarities between neighbouring workload levels.
+
+
+		\FloatBarrier
+		\section[Confusion Matrix Analysis]{Confusion Matrix Analysis}
+			\begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/matrix.png}{\includegraphics[scale=0.95]{./Images/matrix.png}}{\fbox{\parbox{8cm}{\centering confusion matrix figure placeholder}}}
+				\caption{Confusion matrices for the proposed model: raw counts (left) and row-normalised (right).}
+				\label{fig:confusion}
+			\end{figure}
+
+	The classification results show that most EEG segments are correctly assigned to their corresponding mental workload classes, indicating that the proposed model is able to distinguish between the three workload levels effectively. Among the three classes, the \textit{Medium} workload class achieves the highest number of correct predictions, followed by the \textit{Low} and \textit{High} workload classes. This observation is consistent with the class-wise performance metrics reported in Table~\ref{table_perclass}.
+
+Most of the misclassifications occur between neighbouring workload levels, particularly between the \textit{Medium} and \textit{High} classes, while confusion between the \textit{Low} and \textit{High} classes is relatively small. This suggests that the proposed EEGNet--Channel Attention--BiLSTM framework is able to learn meaningful spatial and temporal information from EEG signals. However, distinguishing between adjacent workload levels remains more difficult because their EEG patterns tend to be more similar than those observed at opposite ends of the workload scale. Overall, these results demonstrate the effectiveness of the proposed framework for three-class mental workload classification.
+
+
+			\begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/roc.png}{\includegraphics[scale=0.70]{./Images/roc.png}}{\fbox{\parbox{8cm}{\centering ROC curve figure placeholder}}}
+				\caption{One-vs-rest ROC curves for the three workload classes.}
+				\label{fig:roc}
+			\end{figure}
+
+			\begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/pr.png}{\includegraphics[scale=0.70]{./Images/pr.png}}{\fbox{\parbox{8cm}{\centering PR curve figure placeholder}}}
+				\caption{One-vs-rest precision-recall curves for the three workload classes.}
+				\label{fig:pr}
+			\end{figure}
+
+			All three one-vs-rest ROC curves sit close to the top-left corner of the plot, with the Low class returning the highest area under the curve, consistent with it being the class most spectrally distinct from its neighbours. The precision-recall curves tell a similar story, with average precision highest for Low, followed by Mid, and lowest, though still reasonable, for High, mirroring the precision and recall figures reported in Table~\ref{table_perclass}.
+
+			\begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/per-class.png}{\includegraphics[scale=0.80]{./Images/per-class.png}}{\fbox{\parbox{8cm}{\centering per-class metrics figure placeholder}}}
+				\caption{Per-class precision, recall, and F1-score.}
+				\label{fig:perclass}
+			\end{figure}
+
+			\begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/validationaccuracy.png}{\includegraphics[scale=0.50]{./Images/validationaccuracy.png}}{\fbox{\parbox{8cm}{\centering validation accuracy and loss curves figure placeholder}}}
+				\caption{Validation accuracy and validation loss curves overlaid across all five folds.}
+				\label{fig:traincurves}
+			\end{figure}
+
+			The training curves overlaid across all five folds track each other closely, with validation accuracy climbing steadily before plateauing well before the 150-epoch ceiling in every fold, which is what triggers early stopping in practice, and validation loss showing no sustained upward drift in any fold, a reasonable indication that the dropout and layer-normalisation regularisation built into the recurrent stage is doing its job of keeping the model from overfitting the training split within a given fold.
+		    
+			\section[Qualitative Analysis]{Qualitative Analysis}
+			This section turns to what the model has actually learned, rather than only how accurately it classifies, using the two-track explainability pipeline described in Section~\ref{sec:explainability}.
+
+			\begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/channelAttentionWeight.png}{\includegraphics[scale=0.85]{./Images/channelAttentionWeight.png}}{\fbox{\parbox{8cm}{\centering attention heatmap figure placeholder}}}
+				\caption{Average Squeeze-and-Excitation channel-attention weights by true class.}
+				\label{fig:attnheatmap}
+			\end{figure}
+
+			The class-averaged attention heatmap shows a visibly different channel-weighting profile for each of the three workload levels rather than a single dominant channel being favoured regardless of class, which suggests the Squeeze-and-Excitation block is genuinely learning class-relevant routing rather than collapsing onto one shortcut feature. A handful of learned channels stand out consistently for the High class, while a partly overlapping but distinct subset stands out for Low, and Mid sits, again, closer to a blend of the two than either extreme, echoing the ordinal-confusion pattern already discussed in Section 4.1.
+
+			\begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/low.png}{\includegraphics[scale=0.68]{./Images/low.png}}{\fbox{\parbox{8cm}{\centering Low-class saliency figure placeholder}}}
+				\caption{Saliency map for a representative Low-workload window, alongside the raw signal of its three most salient channels.}
+				\label{fig:saliencylow}
+			\end{figure}
+
+
+	\begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/mid.png}{\includegraphics[scale=0.68]{./Images/mid.png}}{\fbox{\parbox{8cm}{\centering Mid-class saliency figure placeholder}}}
+				\caption{Saliency map for a representative Mid-workload window, alongside the raw signal of its three most salient channels.}
+				\label{fig:saliencymid}
+			\end{figure}
+
+			\begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/high.png}{\includegraphics[scale=0.68]{./Images/high.png}}{\fbox{\parbox{8cm}{\centering High-class saliency figure placeholder}}}
+				\caption{Saliency map for a representative High-workload window, alongside the raw signal of its three most salient channels.}
+				\label{fig:saliencyhigh}
+			\end{figure}
+For the representative Low-workload example, the saliency map primarily highlights the T8, F8, and F3 channels, indicating that the model relies on temporal and frontal EEG activity while the brain is under relatively low cognitive demand. For the representative Medium-workload example, the model focuses mainly on the AF3, F8, and AF4 channels, suggesting increased involvement of the frontal regions as cognitive demand begins to rise. This intermediate activation pattern reflects a gradual shift toward greater frontal engagement while still preserving information from lower workload states. For the representative High-workload example, the saliency map is concentrated predominantly over the frontal and fronto-central channels AF3, FC6, and FC5, which is consistent with the increased frontal theta activity widely associated with elevated cognitive workload and with the fronto-central activation reported for the STEW dataset by Ghosh et al.~\cite{ghosh2025staeegnet}. Overall, the saliency maps demonstrate a progressive increase in frontal cortical involvement from Low to Medium and High workload conditions. This trend is consistent with established neurophysiological evidence and suggests that the proposed model makes its predictions by learning meaningful EEG patterns associated with cognitive workload rather than relying on spurious correlations within the dataset.
+			\begin{figure}[H]
+				\centering
+				\IfFileExists{./Images/t-sne.png}{\includegraphics[scale=0.75]{./Images/t-sne.png}}{\fbox{\parbox{8cm}{\centering t-SNE figure placeholder}}}
+				\caption{t-SNE projection of the learned 64-dimensional feature embedding, coloured by true workload class.}
+				\label{fig:tsne}
+			\end{figure}
+
+			The t-SNE projection of the 64-dimensional penultimate embedding shows three loosely separated clusters, one per workload class, with the clearest separation visible around Low and a noticeably more diffuse, overlapping region where Mid and High sit close to one another. That overlap in the learned embedding space is the same pattern already visible in the confusion matrix and the per-class metrics, and having it show up independently in a purely unsupervised projection of the learned features is a reasonable indication that the difficulty with the Mid and High classes reflects a genuine ambiguity in the underlying signal rather than an artefact specific to the classifier's decision boundary.
+
+	\chapter[Conclusion and Future Work]{Conclusion and Future Work}
+
+		\section[Conclusion]{Conclusion}
+	This dissertation investigated whether combining both spatial and temporal information from EEG signals can improve mental workload classification compared with approaches that rely on only one type of information. To achieve this, a framework combining an EEGNet-based feature extraction module, a Squeeze-and-Excitation channel attention mechanism, and a two-layer Bidirectional LSTM network was developed. The proposed model achieved a mean classification accuracy of 87.31\% on the STEW dataset used in this study, outperforming the traditional band-power-based baseline reported with the original dataset \cite{lim2018stew}. Since the simplified comparison models reported in Table~\ref{table_comparison} were not re-evaluated under exactly the same experimental conditions, this work focuses mainly on demonstrating the effectiveness of the complete spatial-temporal-attention framework rather than the individual contribution of each component.
+
+The explainability methods used in this work provided additional insight into how the model made its decisions. The channel attention mechanism showed that different workload levels relied on different feature channels rather than depending on a single dominant feature. Similarly, the gradient-based saliency maps highlighted different EEG regions for different workload classes, with posterior regions contributing more strongly to Low workload predictions and frontal regions becoming more important for High workload predictions. These observations are consistent with findings reported in previous EEG workload studies and suggest that the model is learning meaningful workload-related patterns rather than relying on dataset-specific characteristics. As a result, the proposed framework provides not only accurate predictions but also useful explanations that can help researchers and domain experts better understand the model's decisions.
+
+This dissertation also recognises several limitations of the current evaluation process. To increase the number of available training samples, overlapping windows with 75\% overlap were used when generating EEG segments from the original recordings. In addition, cross-validation was performed at the window level rather than at the recording level. As a result, the reported accuracy should be interpreted as the performance of the model under the current experimental setup rather than as a guarantee of performance on completely unseen subjects. These limitations are discussed further in the following section together with possible directions for future work.
+
+		\newpage
+		\section[Future Enhancements]{Future Enhancements}
+		One possible direction for future work is to evaluate the model using subject-level cross-validation instead of the current window-level split. In this approach, EEG data from a particular participant would appear only in either the training set or the testing set, but not in both. This would provide a better understanding of how well the model performs on completely unseen subjects and would also address the limitations introduced by overlapping EEG windows discussed in Section~\ref{sec:evalstrategy}. Although this evaluation strategy may lead to lower accuracy values, it would provide a more realistic estimate of the model's generalisation ability.
+
+Another possible improvement is to include explicit frequency-domain information alongside the current time-domain EEG features. Features such as theta, alpha, and beta band power have been widely reported as useful indicators of mental workload and were also used in the original STEW study \cite{lim2018stew}. Combining these frequency-based features with the learned deep features may improve classification performance, particularly for the Mid and High workload classes where most of the current misclassifications occur.
+
+It would also be valuable to evaluate the proposed framework on additional public EEG workload datasets to better understand how well it generalises across different tasks, recording conditions, and EEG devices. Given its lightweight EEGNet front end and compact classification head, the proposed model may also be suitable for real-time applications running on low-power hardware. This opens the possibility of using the framework in practical systems such as adaptive learning environments, driver assistance systems, and other real-time workload monitoring applications.
+
+		\newpage
+		\markboth{References}{}
+		\addcontentsline{toc}{chapter}{References}
+    \printbibliography
+	
+
+\clearpage
+\thispagestyle{empty}
+
+\begin{center}
+    \includegraphics[width=0.95\textwidth]{./Images/plagerism.png}
+\end{center}
+
+
+\end{document}

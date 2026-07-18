@@ -1,11 +1,11 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Mental workload classes used in this study}}{10}{table.caption.9}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Class distribution of the windowed STEW dataset}}{14}{table.caption.17}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Training hyperparameters}}{21}{table.caption.34}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Mental workload classes used in this study}}{9}{table.caption.9}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Class distribution of the windowed STEW dataset}}{13}{table.caption.17}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Training hyperparameters}}{20}{table.caption.34}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Per-fold cross-validation accuracy}}{24}{table.caption.39}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Per-class performance of the proposed EEGNet-BiLSTM-attention model, pooled across all five folds}}{25}{table.caption.41}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Comparison of different approaches on the STEW dataset}}{25}{table.caption.42}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Per-fold cross-validation accuracy}}{23}{table.caption.39}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Per-class performance of the proposed EEGNet-BiLSTM-attention model, pooled across all five folds}}{24}{table.caption.41}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Comparison of different approaches on the STEW dataset}}{24}{table.caption.42}%
 \addvspace {10\p@ }

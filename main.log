@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.7.18)  18 JUL 2026 10:51
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.7.18)  18 JUL 2026 11:09
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -810,12 +810,11 @@ Package biblatex Info: Automatic encoding selection.
 \openout3 = `main.bcf'.
 
 Package biblatex Info: Trying to load bibliographic data...
-Package biblatex Info: ... file 'main.bbl' not found.
-
-No file main.bbl.
+Package biblatex Info: ... file 'main.bbl' found.
+ (./main.bbl)
 Package biblatex Info: Reference section=0 on input line 58.
 Package biblatex Info: Reference segment=0 on input line 58.
-(/usr/share/texlive/texmf-dist/tex/latex/fmtcount/fc-english.def
+ (/usr/share/texlive/texmf-dist/tex/latex/fmtcount/fc-english.def
 Invalid UTF-8 byte or sequence at line 10 replaced by U+FFFD.
 Invalid UTF-8 byte or sequence at line 22 replaced by U+FFFD.
 File: fc-english.def 2016/01/12
@@ -911,39 +910,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 118--123
 ] [4
 
 ]
-
-LaTeX Warning: Citation 'wickens2008multiple' on page 5 undefined on input line 210.
-
-
-LaTeX Warning: Citation 'antonenko2010using' on page 5 undefined on input line 210.
-
-
-LaTeX Warning: Citation 'lim2018stew' on page 5 undefined on input line 210.
-
-
-LaTeX Warning: Citation 'lawhern2018eegnet' on page 5 undefined on input line 210.
-
-
-LaTeX Warning: Citation 'hu2018squeeze' on page 5 undefined on input line 210.
-
-
-LaTeX Warning: Citation 'hochreiter1997long' on page 5 undefined on input line 210.
-
-
-LaTeX Warning: Citation 'schuster1997bidirectional' on page 5 undefined on input line 210.
-
-
-Overfull \hbox (19.22475pt too wide) in paragraph at lines 210--211
-\TU/TimesNewRoman(0)/m/n/14.4 formance and increase the risk of errors [], [].
+Overfull \hbox (10.08672pt too wide) in paragraph at lines 210--211
+\TU/TimesNewRoman(0)/m/n/14.4 hybrid framework for ternary mental workload classification using the STEW dataset
  []
-
-
-Overfull \hbox (86.09305pt too wide) in paragraph at lines 210--211
-\TU/TimesNewRoman(0)/m/n/14.4 Long Short-Term Memory (BiLSTM) networks [], []
- []
-
-
-LaTeX Warning: Citation 'simonyan2014deep' on page 5 undefined on input line 212.
 
 [5
 
@@ -965,11 +934,6 @@ Overfull \hbox (1.27869pt too wide) in paragraph at lines 9--9
  [7
 
 ] (./main.lof
-Overfull \hbox (75.55798pt too wide) in paragraph at lines 7--7
- [][] [][]\TU/TimesNewRoman(0)/m/n/14.4 Example capture of electrode positions for the Emotiv EPOC headset.[][] [][]  
- []
-
-
 Overfull \hbox (0.46307pt too wide) in paragraph at lines 16--16
  [][] [][]\TU/TimesNewRoman(0)/m/n/14.4 Average Squeeze-and-Excitation channel-attention weights by true 
  []
@@ -982,172 +946,34 @@ Overfull \hbox (0.46307pt too wide) in paragraph at lines 16--16
 
 ]
 Chapter 1.
-
-LaTeX Warning: Citation 'wickens2008multiple' on page 2 undefined on input line 232.
-
-
-LaTeX Warning: Citation 'antonenko2010using' on page 2 undefined on input line 232.
-
-
-Overfull \hbox (67.29181pt too wide) in paragraph at lines 232--233
-\TU/TimesNewRoman(0)/m/n/14.4 resources are being used while performing a task at a particular moment [].
- []
-
 File: ./Images/intro3.png Graphic file (type bmp)
 <./Images/intro3.png>
-
-LaTeX Warning: Citation 'hart1988development' on page 2 undefined on input line 243.
-
-
-LaTeX Warning: Citation 'berka2007eeg' on page 2 undefined on input line 243.
-
-
-LaTeX Warning: Citation 'antonenko2010using' on page 2 undefined on input line 243.
-
 [2
 
 ]
 File: ./Images/eegs.png Graphic file (type bmp)
 <./Images/eegs.png>
-
-
-LaTeX Warning: Citation 'lotte2018review' on page 3 undefined on input line 254.
-
-
-LaTeX Warning: Citation 'lim2018stew' on page 3 undefined on input line 254.
-
-
-LaTeX Warning: Citation 'lawhern2018eegnet' on page 3 undefined on input line 256.
-
-
-LaTeX Warning: Citation 'hochreiter1997long' on page 3 undefined on input line 256.
-
-
-LaTeX Warning: Citation 'schuster1997bidirectional' on page 3 undefined on input line 256.
-
-
-LaTeX Warning: Citation 'schirrmeister2017deep' on page 3 undefined on input line 256.
-
-
-LaTeX Warning: Citation 'bashivan2015learning' on page 3 undefined on input line 256.
-
-
-LaTeX Warning: Citation 'hefron2017deep' on page 3 undefined on input line 256.
-
-
-Overfull \hbox (89.95064pt too wide) in paragraph at lines 256--257
-\TU/TimesNewRoman(0)/m/n/14.4 handcrafted-feature baselines [], [], [],
- []
-
-[3]
-
-LaTeX Warning: Citation 'lawhern2018eegnet' on page 4 undefined on input line 258.
-
-
-LaTeX Warning: Citation 'hu2018squeeze' on page 4 undefined on input line 258.
-
-
-LaTeX Warning: Citation 'schuster1997bidirectional' on page 4 undefined on input line 258.
-
-
-LaTeX Warning: Citation 'simonyan2014deep' on page 4 undefined on input line 258.
-
-
-LaTeX Warning: Citation 'lim2018stew' on page 4 undefined on input line 260.
-
-
+ [3]
 Overfull \hbox (2.56992pt too wide) in paragraph at lines 260--261
 []\TU/TimesNewRoman(0)/m/n/14.4 The proposed method is evaluated on the STEW (Simultaneous Task EEG Work-
  []
 
-
-LaTeX Warning: Citation 'lim2018stew' on page 4 undefined on input line 265.
-
-
-LaTeX Warning: Citation 'hu2018squeeze' on page 4 undefined on input line 269.
-
-[4]
-
-LaTeX Warning: Citation 'simonyan2014deep' on page 5 undefined on input line 271.
-
-
-LaTeX Warning: Citation 'lim2018stew' on page 5 undefined on input line 273.
-
-
-LaTeX Warning: Citation 'widmann2015digital' on page 5 undefined on input line 280.
-
-
-LaTeX Warning: Citation 'lawhern2018eegnet' on page 5 undefined on input line 282.
-
-
-LaTeX Warning: Citation 'schuster1997bidirectional' on page 5 undefined on input line 282.
-
-
-Overfull \hbox (44.11299pt too wide) in paragraph at lines 282--283
-\TU/TimesNewRoman(0)/m/n/14.4 EEG channels, while a two-layer Bidirectional LSTM network []
- []
-
-[5]
-
-LaTeX Warning: Citation 'hu2018squeeze' on page 6 undefined on input line 284.
-
-
-LaTeX Warning: Citation 'simonyan2014deep' on page 6 undefined on input line 286.
-
-[6] [7]
+[4] [5] [6]
 Chapter 2.
+[7
 
-LaTeX Warning: Citation 'lim2018stew' on page 8 undefined on input line 306.
-
-
-LaTeX Warning: Citation 'bashivan2015learning' on page 8 undefined on input line 308.
-
-
-LaTeX Warning: Citation 'kuanar2018cognitive' on page 8 undefined on input line 310.
-
-
-LaTeX Warning: Citation 'hefron2017deep' on page 8 undefined on input line 310.
-
-
-LaTeX Warning: Citation 'chakladar2020blstm' on page 8 undefined on input line 312.
-
-
-LaTeX Warning: Citation 'nguyen2024multispace' on page 8 undefined on input line 314.
-
-[8
-
-]
-
-LaTeX Warning: Citation 'ghosh2025staeegnet' on page 9 undefined on input line 316.
-
-[9]
+] [8]
 Chapter 3.
-
-LaTeX Warning: Citation 'lim2018stew' on page 10 undefined on input line 322.
-
 File: ./Images/electrode.png Graphic file (type bmp)
 <./Images/electrode.png>
 
-LaTeX Warning: Citation 'lim2018stew' on page 10 undefined on input line 343.
+Underfull \vbox (badness 1748) has occurred while \output is active []
 
-
-LaTeX Warning: Citation 'lim2018stew' on page 10 undefined on input line 343.
-
-
-Underfull \vbox (badness 1371) has occurred while \output is active []
-
- [10
+ [9
 
 ]
 File: ./Images/capture.png Graphic file (type bmp)
 <./Images/capture.png>
-
-
-LaTeX Warning: Citation 'lim2018stew' on page 11 undefined on input line 354.
-
-
-LaTeX Warning: Citation 'lim2018stew' on page 11 undefined on input line 354.
-
 
 Overfull \hbox (3.10432pt too wide) in paragraph at lines 361--362
 []\TU/TimesNewRoman(0)/m/n/14.4 This chapter describes the methodology followed to develop the proposed frame-
@@ -1163,75 +989,25 @@ Overfull \hbox (32.44139pt too wide) in paragraph at lines 369--370
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [11] [12]
-
-LaTeX Warning: Citation 'widmann2015digital' on page 13 undefined on input line 384.
-
-[13]
-
-LaTeX Warning: Citation 'lawhern2018eegnet' on page 14 undefined on input line 459.
-
-[14]
-
-LaTeX Warning: Citation 'ioffe2015batch' on page 15 undefined on input line 471.
-
-
-Overfull \hbox (9.39233pt too wide) in paragraph at lines 471--472
-[]\TU/TimesNewRoman(0)/m/n/14.4 A Batch Normalization step [] follows temporal convolution, which
+ [10] [11] [12] [13] [14]
+Overfull \hbox (7.95549pt too wide) in paragraph at lines 489--490
+[]\TU/TimesNewRoman(0)/m/n/14.4 A Dropout layer [[]21[]] sits right after pooling. During training it randomly switches
  []
 
-[15]
-
-LaTeX Warning: Citation 'srivastava2014dropout' on page 16 undefined on input line 489.
-
-
-LaTeX Warning: Citation 'chollet2017xception' on page 16 undefined on input line 495.
-
-
-Overfull \hbox (45.91525pt too wide) in paragraph at lines 495--496
-[]\TU/TimesNewRoman(0)/m/n/14.4 The last piece of the EEGNet front end is a Separable Convolution [],
- []
-
-[16]
-
-LaTeX Warning: Citation 'hu2018squeeze' on page 17 undefined on input line 509.
-
-[17]
-
-LaTeX Warning: Citation 'hochreiter1997long' on page 18 undefined on input line 541.
-
-
-LaTeX Warning: Citation 'schuster1997bidirectional' on page 18 undefined on input line 541.
-
-[18] [19]
-
-LaTeX Warning: Citation 'kingma2015adam' on page 20 undefined on input line 592.
-
-
-LaTeX Warning: Citation 'kohavi1995study' on page 20 undefined on input line 598.
-
-
-Overfull \hbox (67.20586pt too wide) in paragraph at lines 598--599
-[]\TU/TimesNewRoman(0)/m/n/14.4 Model performance is estimated using Stratified 5-Fold Cross Validation []:
- []
-
-[20]
+[15] [16] [17] [18] [19]
 Overfull \hbox (6.98709pt too wide) in paragraph at lines 621--622
 \TU/TimesNewRoman(0)/m/n/14.4 measuring the effectiveness of the proposed architecture within the available dataset.
  []
 
-[21]
+
+Underfull \vbox (badness 2469) has occurred while \output is active []
+
+ [20]
 Overfull \hbox (22.0382pt too wide) in paragraph at lines 650--651
 \TU/TimesNewRoman(0)/m/n/14.4 niques: Channel Attention visualization, Saliency Mapping, and t-Distributed Stochas-
  []
 
-
-LaTeX Warning: Citation 'simonyan2014deep' on page 22 undefined on input line 664.
-
-
-LaTeX Warning: Citation 'vandermaaten2008visualizing' on page 22 undefined on input line 672.
-
-[22]
+[21]
 Overfull \hbox (15.60327pt too wide) in paragraph at lines 674--675
 []\TU/TimesNewRoman(0)/m/n/14.4 Since these high-dimensional features cannot be visualized directly, t-SNE projects
  []
@@ -1241,7 +1017,7 @@ Overfull \hbox (6.92557pt too wide) in paragraph at lines 682--683
 []\TU/TimesNewRoman(0)/m/n/14.4 The combination of channel attention visualization, gradient-based saliency map-
  []
 
-[23]
+[22]
 Chapter 4.
 
 Overfull \hbox (2.981pt too wide) in paragraph at lines 690--691
@@ -1260,17 +1036,14 @@ Overfull \hbox (0.30824pt too wide) in paragraph at lines 739--740
 []\TU/TimesNewRoman(0)/m/n/14.4 The High workload class shows the lowest performance among the three classes,
  []
 
-[24
+[23
 
 ]
 Underfull \hbox (badness 10000) in paragraph at lines 753--753
 []|\TU/TimesNewRoman(0)/m/n/10 Spatial-temporal-
  []
 
-
-LaTeX Warning: Citation 'lim2018stew' on page 25 undefined on input line 760.
-
-[25]
+[24]
 File: ./Images/matrix.png Graphic file (type bmp)
 <./Images/matrix.png>
 File: ./Images/roc.png Graphic file (type bmp)
@@ -1278,10 +1051,10 @@ File: ./Images/roc.png Graphic file (type bmp)
 
 Underfull \vbox (badness 2073) has occurred while \output is active []
 
- [26]
+ [25]
 File: ./Images/pr.png Graphic file (type bmp)
 <./Images/pr.png>
- [27]
+ [26]
 File: ./Images/per-class.png Graphic file (type bmp)
 <./Images/per-class.png>
 File: ./Images/validationaccuracy.png Graphic file (type bmp)
@@ -1289,7 +1062,7 @@ File: ./Images/validationaccuracy.png Graphic file (type bmp)
 
 Underfull \vbox (badness 6364) has occurred while \output is active []
 
- [28]
+ [27]
 File: ./Images/channelAttentionWeight.png Graphic file (type bmp)
 <./Images/channelAttentionWeight.png>
 
@@ -1312,7 +1085,7 @@ Overfull \hbox (65.4128pt too wide) in paragraph at lines 825--826
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [29]
+ [28]
 File: ./Images/mid.png Graphic file (type bmp)
 <./Images/mid.png>
 
@@ -1330,79 +1103,49 @@ Overfull \hbox (65.4128pt too wide) in paragraph at lines 840--841
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [30]
-
-LaTeX Warning: Citation 'ghosh2025staeegnet' on page 31 undefined on input line 844.
-
+ [29]
 File: ./Images/t-sne.png Graphic file (type bmp)
 <./Images/t-sne.png>
 
-Overfull \hbox (55.69373pt too wide) in paragraph at lines 844--850
-\TU/TimesNewRoman(0)/m/n/14.4 fronto-central activation reported for the STEW dataset by Ghosh et al. [].
- []
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [31]
+ [30]
 Overfull \hbox (1.5328pt too wide) in paragraph at lines 852--853
 []\TU/TimesNewRoman(0)/m/n/14.4 The t-SNE projection of the 64-dimensional penultimate embedding shows three
  []
 
-[32]
+[31]
 Chapter 5.
-
-LaTeX Warning: Citation 'lim2018stew' on page 33 undefined on input line 857.
-
-
-Overfull \hbox (9.15604pt too wide) in paragraph at lines 857--858
-\TU/TimesNewRoman(0)/m/n/14.4 under exactly the same experimental conditions, this work focuses mainly on demon-
- []
-
 
 Underfull \vbox (badness 1533) has occurred while \output is active []
 
- [33
+ [32
 
-] [34]
+] [33] [34] [35
 
-LaTeX Warning: Citation 'lim2018stew' on page 35 undefined on input line 867.
-
-[35]
-
-LaTeX Warning: Empty bibliography on input line 874.
-
+] [36]
 File: ./Images/plagerism.png Graphic file (type bmp)
 <./Images/plagerism.png>
-[36
+ [37
 
 ] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: E96A3F81F6883BD356AB65D6010A0155;3852.
-
-Package biblatex Warning: Please (re)run Biber on the file:
-(biblatex)                main
-(biblatex)                and rerun LaTeX afterwards.
-
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 23431 strings out of 476878
- 453744 string characters out of 5805249
- 1933627 words of memory out of 5000000
- 45008 multiletter control sequences out of 15000+600000
+ 23535 strings out of 476878
+ 458138 string characters out of 5805249
+ 1937627 words of memory out of 5000000
+ 45110 multiletter control sequences out of 15000+600000
  569668 words of font info for 113 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 72i,13n,81p,1488b,3688s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,13n,81p,1488b,4874s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (43 pages).
+Output written on main.pdf (44 pages).

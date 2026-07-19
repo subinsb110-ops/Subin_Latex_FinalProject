@@ -11,7 +11,7 @@
 \contentsline {subsubsection}{Window Segmentation}{12}{subsubsection*.14}%
 \contentsline {subsubsection}{Signal Normalization}{13}{subsubsection*.15}%
 \contentsline {subsubsection}{Windowed Dataset}{13}{subsubsection*.16}%
-\contentsline {subsection}{\numberline {3.2.2}EEGNet-Style Convolutional Front End}{14}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.2}EEGNet}{14}{subsection.3.2.2}%
 \contentsline {subsubsection}{Temporal Convolution}{14}{subsubsection*.18}%
 \contentsline {subsubsection}{Depthwise Spatial Convolution}{14}{subsubsection*.19}%
 \contentsline {subsubsection}{Average Pooling and Dropout}{15}{subsubsection*.20}%

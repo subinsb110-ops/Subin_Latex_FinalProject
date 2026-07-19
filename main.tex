@@ -235,7 +235,7 @@ The EEG signals are first preprocessed using a 4--32\,Hz bandpass filter and seg
                 \begin{figure}[H]
 				\centering
 				\IfFileExists{./Images/intro3.png}{\includegraphics[scale=0.40]{./Images/intro3.png}}{\fbox{\parbox{8cm}{\centering intro figure placeholder}}}
-				\caption{Illustration of low, moderate, and high mental workload states and their behavioural consequences.}
+				\caption{Illustration of low, moderate, and high mental workload states.}
 				\label{fig:workload}
 			    \end{figure}
 				\vspace{0.7em}
@@ -246,7 +246,7 @@ The EEG signals are first preprocessed using a 4--32\,Hz bandpass filter and seg
                 \begin{figure}[H]
 				\centering
 				\IfFileExists{./Images/eegs.png}{\includegraphics[scale=0.75]{./Images/eegs.png}}{\fbox{\parbox{8cm}{\centering eegwave figure placeholder}}}
-				\caption{Representative raw EEG waveform segments under the workload conditions.}
+				\caption{Representation of raw EEG waveform segment.}
 				\label{fig:eegwave}
 			    \end{figure}
 				\vspace{0.7em}
@@ -296,7 +296,7 @@ Another limitation is that many existing studies mainly focus on binary classifi
 
 Interpretability is a related sticking point. A lot of existing systems hand back a prediction and nothing else — no indication of which channels or which stretch of the signal drove that particular output. That is a hard sell in domains like safety, education, or healthcare, where a researcher or clinician is unlikely to trust a number they cannot interrogate.
 
-This dissertation tries to push on both fronts at once: a model that learns spatial and temporal structure jointly, and one that can point back to the channels and time regions behind each of its predictions, using a combination of attention weights and saliency analysis.
+This project introduces a model that captures both spatial and temporal EEG information while also providing insight into its decisions by highlighting the most influential EEG channels and time segments using attention and saliency analysis.
 
 	
 	\chapter[Literature Review]{Literature Review}
@@ -313,7 +313,7 @@ Chakladar et al.~\cite{chakladar2020blstm} further explored temporal modelling u
 
 Nguyen et al.~\cite{nguyen2024multispace} investigated the use of multiple deep learning models operating on different EEG representations and showed that combining different views of EEG signals can improve performance and robustness compared with using a single representation alone. Their findings support the idea that multiple sources of information can provide a more complete understanding of mental workload.
 
-Among the existing studies, the work of Ghosh et al.~\cite{ghosh2025staeegnet} is the closest to the framework proposed in this dissertation. Their Spatio-Temporal Attentional EEGNet model combined an EEGNet backbone with a spatial attention mechanism and was evaluated on the STEW dataset, achieving 92.37\% accuracy for binary workload classification and 82.31\% accuracy for three-class classification. Their results demonstrated the advantages of incorporating attention mechanisms into EEGNet-based architectures. However, their approach focused mainly on spatial attention and did not include a dedicated temporal sequence learning stage such as Bidirectional LSTM networks. In addition, their explainability analysis relied mainly on attention maps without using additional methods such as gradient-based saliency analysis.
+Among the existing studies, the work of Ghosh et al.~\cite{ghosh2025staeegnet} is the closest to the framework proposed in this dissertation. Their Spatio-Temporal Attentional EEGNet model combined an EEGNet backbone with a spatial attention mechanism and was evaluated on the STEW dataset, achieving 82.31\% accuracy for three-class classification. Their results demonstrated the advantages of incorporating attention mechanisms into EEGNet-based architectures. However, their approach focused mainly on spatial attention and did not include a dedicated temporal sequence learning stage such as Bidirectional LSTM networks. In addition, their explainability analysis relied mainly on attention maps without using additional methods such as gradient-based saliency analysis.
 
 Overall, previous studies show a gradual progression from traditional feature engineering methods to more advanced deep learning models. However, many existing approaches focus mainly on either spatial information or temporal information, while only a limited number attempt to learn both together within a single framework. Similarly, model interpretability remains an important challenge in many EEG-based workload classification systems. Motivated by these limitations, this dissertation proposes a framework that combines spatial learning, temporal learning, attention mechanisms, and explainability methods within a unified architecture for mental workload classification.
 
@@ -358,7 +358,7 @@ Overall, previous studies show a gradual progression from traditional feature en
 
 	\section{Methodology}
 
-This chapter describes the methodology followed to develop the proposed framework for EEG-based mental workload classification. The proposed model combines efficient feature extraction with deep learning techniques to automatically learn meaningful spatial and temporal patterns from EEG signals. Instead of relying on manually designed features, the framework learns discriminative representations directly from the preprocessed EEG recordings in an end-to-end manner.
+This section describes the methodology followed to develop the proposed framework for EEG-based mental workload classification. The proposed model combines efficient feature extraction with deep learning techniques to automatically learn meaningful spatial and temporal patterns from EEG signals. Instead of relying on manually designed features, the framework learns discriminative representations directly from the preprocessed EEG recordings in an end-to-end manner.
 
 The complete workflow consists of five major stages: data acquisition and preprocessing, EEGNet-based feature extraction, channel attention using the Squeeze-and-Excitation (SE) mechanism, temporal sequence learning using Bidirectional Long Short-Term Memory (BiLSTM) networks, and final workload classification. To evaluate the robustness of the proposed model, stratified 5-fold cross-validation is employed during training. After the model is trained, explainability techniques such as attention visualization, saliency mapping, and feature-space visualization are used to understand how the model makes its predictions without modifying the network architecture.
 
@@ -454,7 +454,7 @@ Total & 45 & 13,320\\
 
 The preprocessed and normalized EEG windows generated in this stage form the input to the EEGNet feature extraction module described in the next section.
 
-\subsection{EEGNet-Style Convolutional Front End}
+\subsection{EEGNet}
 
 After preprocessing, each EEG window is provided as input to the EEGNet feature extraction module. EEGNet is a compact convolutional neural network developed specifically for EEG signal analysis \cite{lawhern2018eegnet}. One of its main advantages is that it can learn meaningful spatial and temporal representations directly from EEG recordings while using considerably fewer trainable parameters than conventional convolutional neural networks. This makes it well suited for applications involving relatively small EEG datasets, where larger models may easily overfit.
 
@@ -759,7 +759,7 @@ To better understand the performance of the proposed approach, the results were 
 
 The comparison highlights the advantages of learning features directly from EEG signals instead of relying only on manually designed features. The traditional band-power and SVM approach reported for the STEW dataset achieved an accuracy of 78.4\% \cite{lim2018stew}, whereas deep learning approaches consistently achieved higher performance. The EEGNet baseline improved the results by learning spatial patterns directly from EEG recordings, while recurrent models further demonstrated the importance of temporal information for workload estimation.
 
-The proposed framework achieved the highest accuracy among the compared methods, reaching 87.3\%. This improvement suggests that combining spatial feature learning, temporal sequence modelling, and attention mechanisms can provide a more complete representation of EEG-based mental workload than relying on any single type of information alone. The results also show that although the Low workload class is identified reliably, distinguishing between Mid and High workload remains more challenging due to the similarities between neighbouring workload levels.
+The proposed framework achieved the highest accuracy among the compared methods, reaching 87.31\%. This improvement suggests that combining spatial feature learning, temporal sequence modelling, and attention mechanisms can provide a more complete representation of EEG-based mental workload than relying on any single type of information alone. The results also show that although the Low workload class is identified reliably, distinguishing between Mid and High workload remains more challenging due to the similarities between neighbouring workload levels.
 
 
 		\FloatBarrier
@@ -767,7 +767,7 @@ The proposed framework achieved the highest accuracy among the compared methods,
 			\begin{figure}[H]
 				\centering
 				\IfFileExists{./Images/matrix.png}{\includegraphics[scale=0.95]{./Images/matrix.png}}{\fbox{\parbox{8cm}{\centering confusion matrix figure placeholder}}}
-				\caption{Confusion matrices for the proposed model: raw counts (left) and row-normalised (right).}
+				\caption{Confusion matrices for the proposed model}
 				\label{fig:confusion}
 			\end{figure}
 
@@ -814,7 +814,7 @@ Most of the misclassifications occur between neighbouring workload levels, parti
 			\begin{figure}[H]
 				\centering
 				\IfFileExists{./Images/channelAttentionWeight.png}{\includegraphics[scale=0.85]{./Images/channelAttentionWeight.png}}{\fbox{\parbox{8cm}{\centering attention heatmap figure placeholder}}}
-				\caption{Average Squeeze-and-Excitation channel-attention weights by true class.}
+				\caption{Average channel-attention weights by class.}
 				\label{fig:attnheatmap}
 			\end{figure}
 
@@ -854,7 +854,7 @@ For the representative Low-workload example, the saliency map primarily highligh
 	\chapter[Conclusion and Future Work]{Conclusion and Future Work}
 
 		\section[Conclusion]{Conclusion}
-	This dissertation investigated whether combining both spatial and temporal information from EEG signals can improve mental workload classification compared with approaches that rely on only one type of information. To achieve this, a framework combining an EEGNet-based feature extraction module, a Squeeze-and-Excitation channel attention mechanism, and a two-layer Bidirectional LSTM network was developed. The proposed model achieved a mean classification accuracy of 87.31\% on the STEW dataset used in this study, outperforming the traditional band-power-based baseline reported with the original dataset \cite{lim2018stew}. Since the simplified comparison models reported in Table~\ref{table_comparison} were not re-evaluated under exactly the same experimental conditions, this work focuses mainly on demonstrating the effectiveness of the complete spatial-temporal-attention framework rather than the individual contribution of each component.
+	This project investigated whether combining both spatial and temporal information from EEG signals can improve mental workload classification compared with approaches that rely on only one type of information. To achieve this, a framework combining an EEGNet-based feature extraction module, a Squeeze-and-Excitation channel attention mechanism, and a two-layer Bidirectional LSTM network was developed. The proposed model achieved a mean classification accuracy of 87.31\% on the STEW dataset used in this study, outperforming the traditional band-power-based baseline reported with the original dataset \cite{lim2018stew}. Since the simplified comparison models reported in Table~\ref{table_comparison} were not re-evaluated under exactly the same experimental conditions, this work focuses mainly on demonstrating the effectiveness of the complete spatial-temporal-attention framework rather than the individual contribution of each component.
 
 The explainability methods used in this work provided additional insight into how the model made its decisions. The channel attention mechanism showed that different workload levels relied on different feature channels rather than depending on a single dominant feature. Similarly, the gradient-based saliency maps highlighted different EEG regions for different workload classes, with posterior regions contributing more strongly to Low workload predictions and frontal regions becoming more important for High workload predictions. These observations are consistent with findings reported in previous EEG workload studies and suggest that the model is learning meaningful workload-related patterns rather than relying on dataset-specific characteristics. As a result, the proposed framework provides not only accurate predictions but also useful explanations that can help researchers and domain experts better understand the model's decisions.
 

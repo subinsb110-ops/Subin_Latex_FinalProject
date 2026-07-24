@@ -104,14 +104,14 @@
 		\begin{flushright}
 		\textbf{Course Coordinator}\\
 		\vspace{1em}
-			\textbf{Dr. Vidhya M}\\
+			\textbf{Ms. Rhythu N Raj}\\
 			Assistant Professor\\
 			Department of Computer Science\\
 			University of Kerala\\
 		\end{flushright}
 	\end{minipage}
 
-	\vspace{3em}
+	\vspace{3em} 
 	Date:
 
 	\newpage
@@ -315,7 +315,7 @@ Python libraries such as NumPy, Pandas, and Scikit-learn were used throughout th
 
 The major capstone implementation of the internship was the \textbf{Mental Health Companion Chatbot}, a supportive, empathetic conversational application for students, built using Google's Gemini API and \texttt{ipywidgets}, and designed to run entirely inside a Jupyter/Colab notebook.
 
-The implementation began with configuring the Gemini API and selecting the \texttt{gemini-2.0-flash} model. I then authored a detailed system prompt that defined the chatbot's persona as a warm, non-clinical peer companion, instructed it to validate feelings before offering suggestions, and set strict boundaries against diagnosis, medical advice, or claiming to be a licensed professional. A persistent chat session was created using the Gemini API so the conversation could maintain context across multiple turns.
+The implementation began by configuring the Gemini API and selecting the \texttt{gemini-2.5-flash} model. A detailed system prompt was then created to define the chatbot's persona as a warm, non-clinical peer companion. The prompt instructed the chatbot to validate users' feelings before offering suggestions while maintaining strict boundaries by avoiding diagnosis, medical advice, or any claim of being a licensed mental health professional. Finally, a persistent chat session was established using the Gemini API, enabling the conversation to retain context across multiple interactions.
 
 To make the chatbot safe for a sensitive use case, I implemented a keyword-based crisis-language detector that checks every user message for phrases related to self-harm or suicidal ideation. When such language was detected, the application displayed a clearly styled crisis-support message containing region-specific helpline numbers (India, US/Canada, UK, and a global directory) alongside the model's own empathetic response, ensuring the user was directed to real, immediate human support.
 

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.7.18)  19 JUL 2026 13:46
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.7.18)  24 JUL 2026 05:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -909,12 +909,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 118--123
 
 ] [4
 
-]
-Overfull \hbox (10.08672pt too wide) in paragraph at lines 210--211
-\TU/TimesNewRoman(0)/m/n/14.4 hybrid framework for ternary mental workload classification using the STEW dataset
- []
-
-[5
+] [5
 
 ] (./main.toc)
 \tf@toc=\write5
@@ -922,12 +917,7 @@ Overfull \hbox (10.08672pt too wide) in paragraph at lines 210--211
 
  [6
 
-] (./main.lot
-Overfull \hbox (1.27869pt too wide) in paragraph at lines 9--9
- [][] [][]\TU/TimesNewRoman(0)/m/n/14.4 Per-class performance of the proposed EEGNet-BiLSTM-attention 
- []
-
-)
+] (./main.lot)
 \tf@lot=\write6
 \openout6 = `main.lot'.
 
@@ -943,185 +933,147 @@ Overfull \hbox (1.27869pt too wide) in paragraph at lines 9--9
 Chapter 1.
 File: ./Images/intro3.png Graphic file (type bmp)
 <./Images/intro3.png>
-[2
-
-]
 File: ./Images/eegs.png Graphic file (type bmp)
 <./Images/eegs.png>
- [3]
-Overfull \hbox (2.56992pt too wide) in paragraph at lines 260--261
-[]\TU/TimesNewRoman(0)/m/n/14.4 The proposed method is evaluated on the STEW (Simultaneous Task EEG Work-
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [2
+
+] [3] [4]
+Overfull \hbox (2.7001pt too wide) in paragraph at lines 287--288
+[]$\OMS/cmsy/m/n/12 ^^O$ \TU/TimesNewRoman(0)/m/n/12 To evaluate the effectiveness of the proposed framework using stratified 5-fold cross-validation
  []
 
-[4] [5] [6]
+[5]
 Chapter 2.
-[7
 
-] [8]
+Overfull \hbox (1.44194pt too wide) in paragraph at lines 311--312
+\TU/TimesNewRoman(0)/m/n/12 and unidirectional LSTM networks and reported improved workload estimation performance. How-
+ []
+
+[6
+
+] [7]
 Chapter 3.
 File: ./Images/electrode.png Graphic file (type bmp)
 <./Images/electrode.png>
-
-Underfull \vbox (badness 1748) has occurred while \output is active []
-
- [9
-
-]
 File: ./Images/capture.png Graphic file (type bmp)
 <./Images/capture.png>
 
-Overfull \hbox (1.5223pt too wide) in paragraph at lines 361--362
-[]\TU/TimesNewRoman(0)/m/n/14.4 This section describes the methodology followed to develop the proposed frame-
- []
+Underfull \vbox (badness 3108) has occurred while \output is active []
 
+ [8
+
+]
 File: ./Images/arc.png Graphic file (type bmp)
 <./Images/arc.png>
 
-Overfull \hbox (32.44139pt too wide) in paragraph at lines 369--370
+Overfull \hbox (32.44139pt too wide) in paragraph at lines 368--369
  [][] 
  []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [10] [11] [12] [13] [14]
-Overfull \hbox (7.95549pt too wide) in paragraph at lines 489--490
-[]\TU/TimesNewRoman(0)/m/n/14.4 A Dropout layer [[]21[]] sits right after pooling. During training it randomly switches
+ [9] [10] [11] [12] [13] [14] [15]
+Overfull \hbox (0.9909pt too wide) in paragraph at lines 579--580
+[]\TU/TimesNewRoman(0)/m/n/12 Once the BiLSTM has finished processing the sequence, its final hidden representation is handed
  []
 
-[15] [16] [17] [18] [19]
-Overfull \hbox (6.98709pt too wide) in paragraph at lines 621--622
-\TU/TimesNewRoman(0)/m/n/14.4 measuring the effectiveness of the proposed architecture within the available dataset.
- []
-
-
-Underfull \vbox (badness 2469) has occurred while \output is active []
-
- [20]
-Overfull \hbox (22.0382pt too wide) in paragraph at lines 650--651
-\TU/TimesNewRoman(0)/m/n/14.4 niques: Channel Attention visualization, Saliency Mapping, and t-Distributed Stochas-
- []
-
-[21]
-Overfull \hbox (15.60327pt too wide) in paragraph at lines 674--675
-[]\TU/TimesNewRoman(0)/m/n/14.4 Since these high-dimensional features cannot be visualized directly, t-SNE projects
- []
-
-
-Overfull \hbox (6.92557pt too wide) in paragraph at lines 682--683
-[]\TU/TimesNewRoman(0)/m/n/14.4 The combination of channel attention visualization, gradient-based saliency map-
- []
-
-[22]
+[16] [17] [18]
 Chapter 4.
-
-Overfull \hbox (2.981pt too wide) in paragraph at lines 690--691
-[]\TU/TimesNewRoman(0)/m/n/14.4 Across the five stratified cross-validation folds, the proposed EEGNet-BiLSTM-
- []
-
 File: ./Images/foldacc.png Graphic file (type bmp)
 <./Images/foldacc.png>
 
-Overfull \hbox (2.85707pt too wide) in paragraph at lines 713--714
+Overfull \hbox (2.85707pt too wide) in paragraph at lines 712--713
  [][] 
  []
 
-
-Overfull \hbox (0.30824pt too wide) in paragraph at lines 739--740
-[]\TU/TimesNewRoman(0)/m/n/14.4 The High workload class shows the lowest performance among the three classes,
- []
-
-[23
+[19
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 753--753
+Underfull \hbox (badness 10000) in paragraph at lines 752--752
 []|\TU/TimesNewRoman(0)/m/n/10 Spatial-temporal-
  []
 
-[24]
 File: ./Images/matrix.png Graphic file (type bmp)
 <./Images/matrix.png>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [20]
 File: ./Images/roc.png Graphic file (type bmp)
 <./Images/roc.png>
 
-Underfull \vbox (badness 2073) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [25]
+ [21]
 File: ./Images/pr.png Graphic file (type bmp)
 <./Images/pr.png>
- [26]
 File: ./Images/per-class.png Graphic file (type bmp)
 <./Images/per-class.png>
+ [22]
 File: ./Images/validationaccuracy.png Graphic file (type bmp)
 <./Images/validationaccuracy.png>
-
-Underfull \vbox (badness 6364) has occurred while \output is active []
-
- [27]
 File: ./Images/channelAttentionWeight.png Graphic file (type bmp)
 <./Images/channelAttentionWeight.png>
 
-Overfull \hbox (86.80003pt too wide) in paragraph at lines 816--817
+Overfull \hbox (86.80003pt too wide) in paragraph at lines 815--816
  [][] 
  []
 
 
-Overfull \hbox (10.81992pt too wide) in paragraph at lines 821--822
-[]\TU/TimesNewRoman(0)/m/n/14.4 The class-averaged attention heatmap shows a visibly different channel-weighting
- []
+Underfull \vbox (badness 3884) has occurred while \output is active []
 
+ [23]
 File: ./Images/low.png Graphic file (type bmp)
 <./Images/low.png>
 
-Overfull \hbox (65.4128pt too wide) in paragraph at lines 825--826
+Overfull \hbox (65.4128pt too wide) in paragraph at lines 824--825
  [][] 
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [28]
 File: ./Images/mid.png Graphic file (type bmp)
 <./Images/mid.png>
 
-Overfull \hbox (65.4128pt too wide) in paragraph at lines 833--834
+Overfull \hbox (65.4128pt too wide) in paragraph at lines 832--833
  [][] 
  []
 
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [24]
 File: ./Images/high.png Graphic file (type bmp)
 <./Images/high.png>
 
-Overfull \hbox (65.4128pt too wide) in paragraph at lines 840--841
+Overfull \hbox (65.4128pt too wide) in paragraph at lines 839--840
  [][] 
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [29]
 File: ./Images/t-sne.png Graphic file (type bmp)
 <./Images/t-sne.png>
+[25] [26]
+Chapter 5.
+[27
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [30]
-Overfull \hbox (1.5328pt too wide) in paragraph at lines 852--853
-[]\TU/TimesNewRoman(0)/m/n/14.4 The t-SNE projection of the 64-dimensional penultimate embedding shows three
+]
+Overfull \hbox (8.45009pt too wide) in paragraph at lines 864--865
+[]\TU/TimesNewRoman(0)/m/n/12 One possible direction for future work is to evaluate the model using subject-level cross-validation
  []
 
-[31]
-Chapter 5.
+[28] [29
 
-Underfull \vbox (badness 1533) has occurred while \output is active []
+] [30]
+File: ./Images/name.png Graphic file (type bmp)
+<./Images/name.png>
+ [31
 
- [32
-
-] [33] [34] [35
-
-] [36]
+]
 File: ./Images/plagerism.png Graphic file (type bmp)
 <./Images/plagerism.png>
- [37
+ [32
 
 ] (./main.aux)
  ***********
@@ -1135,12 +1087,12 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 23535 strings out of 476878
- 458138 string characters out of 5805249
+ 23524 strings out of 476878
+ 457876 string characters out of 5805249
  1937627 words of memory out of 5000000
- 45110 multiletter control sequences out of 15000+600000
- 569668 words of font info for 113 fonts, out of 8000000 for 9000
+ 45103 multiletter control sequences out of 15000+600000
+ 566553 words of font info for 98 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  72i,13n,81p,1488b,4874s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (44 pages).
+Output written on main.pdf (39 pages).

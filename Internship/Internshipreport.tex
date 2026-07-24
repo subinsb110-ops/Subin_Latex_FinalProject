@@ -17,7 +17,7 @@
 \usepackage{amsmath}
 \usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
 \usepackage{float}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{graphicx}
 \usepackage{caption}
 \usepackage{subcaption}
@@ -43,7 +43,7 @@
 		\huge \textbf{INTERNSHIP REPORT}
 
 		\vspace{1em}
-		\large \textit{Submitted to the University of Kerala in partial fulfilment of the requirements for the completion of Fourth Semester MSc Computer Science (Artificial Intelligence)}
+		\large \textit{Submitted to the University of Kerala in partial fulfilment of the requirements for the completion of Fourth Semester MSc Computer Science}
   
 		\vspace{9em}
 		\includegraphics[scale=.6]{Logo_of_University_of_Kerala.png}
@@ -140,7 +140,7 @@ The foundation offers training and internship programs in domains such as Artifi
 
 One of the major strengths of Edunet Foundation is its emphasis on practical, project-based learning. Instead of focusing only on theoretical concepts, the foundation encourages participants to implement what they learn through hands-on exercises, guided mentorship, real-world case studies, and individual capstone projects. This approach enables students to understand how modern technologies are used in solving practical problems and to build a portfolio-ready project by the end of the internship.
 
-The Artificial Intelligence Internship conducted by Edunet Foundation was designed to provide practical exposure to the latest developments in AI and Data Science. The internship covered a wide range of topics including Generative AI, Data Analysis using Artificial Intelligence, Microsoft Power BI, Machine Learning, prompt engineering, conversational AI/chatbot development, Large Language Models (LLMs), and AI-powered application development. The sessions were handled by experienced academicians and industry professionals who shared both theoretical knowledge and practical implementation techniques.
+The Artificial Intelligence Internship conducted by Edunet Foundation was designed to provide practical exposure to the latest developments in AI and Data Science. The internship covered a wide range of topics including Generative AI, Data Analysis using Artificial Intelligence, Machine Learning, prompt engineering, conversational AI/chatbot development, Large Language Models (LLMs), and AI-powered application development. The sessions were handled by experienced academicians and industry professionals who shared both theoretical knowledge and practical implementation techniques.
 
 Throughout the internship, equal importance was given to conceptual understanding and practical implementation. Every session included demonstrations and hands-on activities that allowed participants to implement the concepts being taught. This practical approach helped in understanding modern AI technologies and their applications in solving real-world problems while also providing exposure to industry-standard tools and development practices.
 
@@ -148,21 +148,17 @@ Throughout the internship, equal importance was given to conceptual understandin
 
 \section{Internship Objectives}
 
-The primary objective of this internship was to gain practical exposure to the latest developments in Artificial Intelligence and understand how these technologies are applied in real-world scenarios. The internship was designed to complement the theoretical knowledge gained during my postgraduate studies by providing hands-on experience with industry-standard tools, frameworks, and development practices.
+The primary objective of this internship was to move beyond a purely theoretical introduction to Artificial Intelligence and gain hands-on experience by building something real. Rather than treating each session's topic as a standalone exercise, the internship was structured so that the concepts learned in the early sessions -- prompt engineering, working with Large Language Model APIs, and basic machine learning workflow -- would eventually come together in a single, working capstone project.
 
-Another important objective was to understand the fundamentals of Generative AI and Large Language Models (LLMs). Through expert-led sessions and practical demonstrations, I aimed to learn how these models work, the importance of prompt engineering, and how AI-powered tools can be used for tasks such as content generation, coding assistance, data analysis, and problem solving.
+A specific objective was to understand Large Language Models well enough to use one as the core engine of an actual application, rather than just as a chat tool. This meant learning how a general-purpose model like Gemini could be shaped, through prompt engineering and system instructions, into a focused assistant with a defined persona and defined limits, and how that model could be called programmatically from Python rather than through a browser chat window.
 
-The internship also focused on developing practical skills in Data Analytics. One of my objectives was to learn how to collect, preprocess, analyze, and visualize data using Microsoft Power BI. By working with real-world datasets, I gained an understanding of how interactive dashboards can be created to present meaningful insights and support data-driven decision-making.
+A second objective, driven directly by the choice of project, was to understand how to design an AI system responsibly when it is meant to interact with people on a sensitive topic. This meant learning to define explicit boundaries for what the assistant should never do, and to build a basic safety mechanism -- independent of the model itself -- that could recognise when a conversation needed to be redirected to real human help.
 
-Another objective was to understand the complete workflow involved in developing machine learning models. This included learning about data preprocessing, feature selection, model training, testing, evaluation, and the practical use of Python libraries such as NumPy, Pandas, and Scikit-learn. The internship also aimed to introduce different machine learning techniques and their applications in solving real-world problems.
+A third objective was to understand the practical machine learning workflow (data preprocessing, model training, testing, and evaluation) through a small case study, so that the difference between a classical ML pipeline and an LLM-based application would be clear from direct experience rather than just from theory.
 
-The internship further aimed to provide practical knowledge of conversational AI and chatbot development. Through hands-on implementation, I learned how a Large Language Model can be wrapped in a persona, guided with prompt-engineered system instructions, and combined with simple safety logic to build an empathetic, responsible chatbot capable of generating context-aware, supportive responses.
+A final objective was to learn how to turn all of this into a usable interface: connecting an API call to a conversation loop, maintaining state across turns, and rendering the result as an actual chat interface a user could interact with, entirely in Python.
 
-Another objective was to understand how Large Language Models can be integrated into interactive applications through APIs, and how a functional conversational interface can be built quickly using Python-based UI tools. This provided an understanding of how AI features can be incorporated into modern software applications.
-
-In addition to technical knowledge, the internship aimed to improve my analytical thinking, programming skills, problem-solving ability, and understanding of current industry practices. Interacting with academicians and industry professionals also helped me understand the skills expected from AI professionals and motivated me to continue learning emerging technologies.
-
-The overall objective of the internship was not only to learn new technologies but also to implement them through practical exercises and case studies. This hands-on learning approach helped me strengthen my technical foundation and gain confidence in applying Artificial Intelligence techniques to solve practical problems.
+In addition to technical knowledge, the internship aimed to improve my analytical thinking, programming skills, and problem-solving ability by working through a complete project end to end, from an empty notebook to a functioning chatbot, rather than through isolated exercises alone.
 
 
 
@@ -172,13 +168,13 @@ Artificial Intelligence (AI) has become one of the fastest-growing fields in com
 
 As AI technologies continue to evolve, industries require professionals who possess not only theoretical knowledge but also practical experience with modern tools and development frameworks. While classroom learning provides a strong academic foundation, practical exposure through internships helps students understand how these concepts are applied in real-world environments. Internships provide opportunities to work with industry-standard technologies, interact with experienced professionals, and develop the technical and problem-solving skills expected in the IT industry.
 
-As part of my Master of Science in Computer Science with specialization in Artificial Intelligence, I underwent an internship at Edunet Foundation. The internship was designed to introduce participants to the latest developments in Artificial Intelligence through expert lectures, practical demonstrations, hands-on activities, and case studies. Throughout the program, sessions were conducted by academicians and industry professionals who shared their knowledge and experience in different areas of AI and Data Science.
+As part of my Master of Science in Computer Science, I underwent an Artificial Intelligence internship at Edunet Foundation to gain exposure to a field outside my core coursework. The internship was designed to introduce participants to the latest developments in Artificial Intelligence through expert lectures, practical demonstrations, hands-on activities, and case studies, and it built up to a capstone project that tied everything together in one working application. Throughout the program, sessions were conducted by academicians and industry professionals who shared their knowledge and experience in different areas of AI and Data Science.
 
-The internship covered several important topics, including Generative AI, Data Analysis using Large Language Models, Data Analytics using Microsoft Power BI, Machine Learning fundamentals, prompt engineering, conversational AI safety design, and LLM-based application development. Each session combined theoretical concepts with practical implementation, allowing participants to understand how these technologies are used in solving real-world problems.
+The internship covered several important topics, including Generative AI, Data Analysis using Large Language Models, Machine Learning fundamentals, prompt engineering, conversational AI safety design, and LLM-based application development. Each session combined theoretical concepts with practical implementation, allowing participants to understand how these technologies are used in solving real-world problems.
 
 One of the major advantages of the internship was its focus on hands-on learning. During every session, I implemented the concepts demonstrated by the resource persons using various software tools and development platforms. This practical approach helped me understand not only the working principles of different technologies but also the complete workflow involved in developing AI-based solutions. Implementing the practical exercises also improved my confidence in learning new technologies independently.
 
-The sessions on Generative AI introduced me to the capabilities of Large Language Models and the importance of prompt engineering. The Data Analytics sessions provided practical experience in importing, cleaning, transforming, and visualizing datasets using Microsoft Power BI. The Machine Learning sessions helped me understand the complete workflow involved in building predictive models using Python and its associated libraries. In the concluding phase, I applied these concepts to design and build a \textit{Mental Health Companion Chatbot} for students, where I learned how a Large Language Model can be given a carefully engineered persona, paired with safety guardrails, and wrapped in an interactive chat interface to generate empathetic, context-aware responses.
+The sessions on Generative AI introduced me to the capabilities of Large Language Models and the importance of prompt engineering. The Machine Learning sessions helped me understand the complete workflow involved in building predictive models using Python and its associated libraries. In the concluding phase, I applied these concepts to design and build a \textit{Mental Health Companion Chatbot} for students, where I learned how a Large Language Model can be given a carefully engineered persona, paired with safety guardrails, and wrapped in an interactive chat interface to generate empathetic, context-aware responses.
 
 Apart from technical knowledge, the internship also helped me improve my analytical thinking, communication skills, and problem-solving ability. Interacting with experts from academia and industry provided valuable insights into current trends in Artificial Intelligence and highlighted the importance of continuous learning in this rapidly evolving field.
 
@@ -189,11 +185,9 @@ Overall, this internship served as an important step in bridging the gap between
 
 During the internship at Edunet Foundation, I actively participated in all the technical sessions, practical demonstrations, and hands-on activities conducted as part of the Artificial Intelligence Internship Program. Rather than only attending the sessions, I implemented the practical exercises demonstrated by the resource persons, which helped me gain a better understanding of the concepts and their real-world applications.
 
-One of my primary responsibilities during the internship was to understand the theoretical concepts introduced in each session and apply them through practical implementation. The internship covered various topics including Generative AI, Data Analytics, Machine Learning, prompt engineering, chatbot development, and LLM-based application development. By implementing the exercises associated with each topic, I was able to strengthen my technical knowledge and improve my practical skills.
+One of my primary responsibilities during the internship was to understand the theoretical concepts introduced in each session and apply them through practical implementation. The internship covered various topics including Generative AI, Machine Learning, prompt engineering, chatbot development, and LLM-based application development. By implementing the exercises associated with each topic, I was able to strengthen my technical knowledge and improve my practical skills.
 
 During the Generative AI sessions, I explored different Large Language Models and performed various prompt engineering exercises. I experimented with different prompt structures to understand how they influenced the responses generated by AI models. These activities helped me understand the capabilities and limitations of modern Generative AI systems.
-
-As part of the Data Analytics sessions, I worked with Microsoft Power BI to import datasets, clean and transform data using Power Query, establish relationships between multiple tables, and create interactive dashboards. I implemented the practical exercises using real-world datasets and learned how data visualization supports effective decision-making.
 
 During the Machine Learning sessions, I participated in the complete implementation of a machine learning case study. I worked with datasets by performing preprocessing, handling missing values, preparing training and testing data, and implementing simple prediction models using Python libraries. These practical exercises provided a clear understanding of the machine learning workflow.
 
@@ -205,7 +199,7 @@ Throughout the internship, I actively interacted with the resource persons, clar
 
 \section{Work Undertaken}
 
-During the internship, I attended a series of technical sessions conducted by academicians and industry professionals on various topics related to Artificial Intelligence, Data Analytics, Machine Learning, and Large Language Models. Every session included practical demonstrations and implementation activities that helped me understand the concepts through hands-on experience. The internship focused on both theoretical knowledge and practical application, allowing me to work with different AI tools and development frameworks.
+During the internship, I attended a series of technical sessions conducted by academicians and industry professionals on various topics related to Artificial Intelligence, Machine Learning, and Large Language Models. Every session included practical demonstrations and implementation activities that helped me understand the concepts through hands-on experience. The internship focused on both theoretical knowledge and practical application, allowing me to work with different AI tools and development frameworks.
 
 \subsection*{Generative AI and Prompt Engineering}
 
@@ -219,17 +213,11 @@ The internship also introduced the use of Large Language Models for data analysi
 
 I implemented different data analysis tasks using AI tools, where datasets were provided as input and the models were used to generate summaries, identify trends, detect anomalies, perform correlation analysis, and derive meaningful insights. These practical exercises demonstrated how Generative AI can simplify data analysis and support decision-making in different application domains.
 
-\subsection*{Data Analytics using Microsoft Power BI}
-
-A major portion of the internship was dedicated to Data Analytics using Microsoft Power BI. The sessions covered the complete workflow involved in converting raw data into meaningful visualizations. I learned how to import datasets from different sources, clean and transform the data using Power Query, establish relationships between multiple tables, and prepare the data for analysis.
-
-As part of the practical implementation, I created interactive dashboards using real-world datasets such as the NIRF 2024 University Rankings and IAS Officer data. I implemented different visualizations including bar charts, pie charts, maps, tables, slicers, filters, and KPI cards to present the data effectively. These practical exercises helped me understand the importance of data visualization and business intelligence in supporting data-driven decision making.
-
 \subsection*{Machine Learning Case Study}
 
 The internship included practical sessions on the fundamentals of Machine Learning and the complete workflow involved in developing predictive models. I learned about different machine learning techniques such as regression, classification, clustering, recommendation systems, anomaly detection, and sequence mining along with their real-world applications.
 
-During the case study session, I implemented a machine learning workflow using Python. The implementation included data preprocessing, handling missing values, encoding categorical variables, splitting the dataset into training and testing sets, training a prediction model, and evaluating its performance. Through this activity, I gained practical experience in applying machine learning concepts using Python libraries.
+During the case study session, I implemented a machine learning workflow using Python. The implementation included data preprocessing, handling missing values, encoding categorical variables, splitting the dataset into training and testing sets, and training a prediction model, and evaluating its performance. Through this activity, I gained practical experience in applying machine learning concepts using Python libraries.
 
 \subsection*{The Mental Health Companion Chatbot}
 
@@ -249,15 +237,11 @@ Overall, the work undertaken during the internship provided practical exposure t
 
 \section{Tools and Technologies Used}
 
-During the internship, I was introduced to several tools and technologies that are widely used in the fields of Artificial Intelligence, Data Analytics, Machine Learning, and software development. Through practical sessions and hands-on exercises, I gained basic knowledge of these tools and understood their applications in solving real-world problems.
+During the internship, I was introduced to several tools and technologies that are widely used in the fields of Artificial Intelligence, Machine Learning, and software development. Through practical sessions and hands-on exercises, I gained basic knowledge of these tools and understood their applications in solving real-world problems.
 
 \subsection*{Generative AI Tools}
 
 Different Generative AI platforms such as ChatGPT, DeepSeek, and Grok were used throughout the internship to understand the capabilities of Large Language Models. These tools were used for prompt engineering, content generation, programming assistance, document summarization, and data analysis. By experimenting with different prompts, I learned how prompt design affects the quality and accuracy of AI-generated responses.
-
-\subsection*{Microsoft Power BI}
-
-Microsoft Power BI was used for data analytics and business intelligence. During the practical sessions, I learned how to import data from different sources, clean and transform data using Power Query, establish relationships between multiple tables, and create interactive dashboards. Different visualization components such as charts, tables, maps, slicers, and filters were used to analyze real-world datasets and generate meaningful insights.
 
 \subsection*{Python}
 
@@ -273,7 +257,7 @@ The internship introduced several Python libraries that are commonly used in Mac
     \item \textbf{Scikit-learn} was used to implement machine learning algorithms, split datasets into training and testing sets, train prediction models, and evaluate their performance.
     \item \textbf{ipywidgets} was used to build the interactive chat interface for the chatbot, including text input, buttons, and live output panels, directly inside the notebook.
 \end{itemize}
-
+ 
 \subsection*{Google Generative AI (Gemini API)}
 
 The \texttt{google-generativeai} Python package was used to connect to Google's Gemini API (model \texttt{gemini-2.0-flash}) and power the chatbot. A persistent chat session was maintained using the API so that the model could retain conversational context across turns, and a system instruction was used to define the chatbot's persona and safety boundaries.
@@ -291,7 +275,7 @@ Overall, the internship provided practical exposure to modern tools and technolo
 
 \section{Project Details}
 
-During the internship, I implemented several practical exercises and mini-projects based on the concepts covered in the technical sessions. These implementations helped me understand how Artificial Intelligence, Data Analytics, Machine Learning, and Large Language Models are used to solve real-world problems. The major implementations carried out during the internship are described below.
+During the internship, I implemented several practical exercises and mini-projects based on the concepts covered in the technical sessions. These implementations helped me understand how Artificial Intelligence, Machine Learning, and Large Language Models are used to solve real-world problems. The major implementations carried out during the internship are described below.
 
 \subsection*{1. Data Analysis using Generative AI}
 
@@ -299,19 +283,13 @@ As part of the Generative AI sessions, I performed data analysis using Large Lan
 
 Through this implementation, I learned how Large Language Models can assist in data exploration without requiring complex programming. By experimenting with different prompts, I understood the importance of prompt engineering in obtaining meaningful and accurate insights from AI systems.
 
-\subsection*{2. Interactive Dashboard Development using Microsoft Power BI}
-
-During the Data Analytics sessions, I developed interactive dashboards using Microsoft Power BI. The implementation involved importing datasets from different sources, cleaning and transforming data using Power Query, creating relationships between multiple tables, and designing dashboards with various visualization components.
-
-Real-world datasets such as the NIRF 2024 University Rankings and IAS Officer data were used during the practical sessions. Different visualizations including bar charts, pie charts, maps, tables, KPI cards, filters, and slicers were created to analyze the data effectively. This implementation helped me understand how business intelligence tools transform raw data into meaningful information for decision-making.
-
-\subsection*{3. Machine Learning Case Study}
+\subsection*{2. Machine Learning Case Study}
 
 The Machine Learning case study provided practical exposure to the complete workflow involved in developing a prediction model. The implementation started with understanding the problem statement, followed by data preprocessing, handling missing values, encoding categorical variables, splitting the dataset into training and testing sets, and training a simple machine learning model using Python.
 
 Python libraries such as NumPy, Pandas, and Scikit-learn were used throughout the implementation. The trained model was then evaluated to understand its performance and prediction capability. This practical exercise provided a clear understanding of each stage involved in developing a machine learning solution.
 
-\subsection*{4. Mental Health Companion Chatbot}
+\subsection*{3. Mental Health Companion Chatbot}
 
 The major capstone implementation of the internship was the \textbf{Mental Health Companion Chatbot}, a supportive, empathetic conversational application for students, built using Google's Gemini API and \texttt{ipywidgets}, and designed to run entirely inside a Jupyter/Colab notebook.
 
@@ -321,7 +299,7 @@ To make the chatbot safe for a sensitive use case, I implemented a keyword-based
 
 Finally, I built a complete chat interface using \texttt{ipywidgets} and inline HTML/CSS, featuring a gradient header, distinct chat bubbles for user and bot messages, a separate visual style for crisis alerts, quick-reply buttons for common emotional check-ins (feeling okay, anxious, low, or exam-stressed), a live typing indicator, and a button to start a new conversation. This project brought together prompt engineering, API integration, responsible-AI safety design, and interactive UI development into a single, cohesive application.
 
-\subsection*{5. LLM-Based Interactive Application Development}
+\subsection*{4. LLM-Based Interactive Application Development}
 
 Building on the Mental Health Companion Chatbot project, the final sessions focused more broadly on how Large Language Models can be integrated into interactive, user-facing applications through APIs. I learned how to structure a Python application around an LLM API call, manage conversation state between turns, and render model output as a polished chat interface, all without needing a separate web framework or backend server.
 
@@ -335,8 +313,6 @@ The practical implementations carried out during the internship strengthened my 
 The internship at Edunet Foundation provided me with valuable practical exposure to various domains of Artificial Intelligence and helped me understand how these technologies are applied in real-world scenarios. By attending the technical sessions and implementing the practical exercises, I was able to strengthen both my theoretical knowledge and practical skills.
 
 One of the major learnings from the internship was understanding the fundamentals of Generative AI and Large Language Models. I learned how AI models generate responses, the importance of prompt engineering, and how different prompting techniques influence the quality of the generated output. Working with AI tools also helped me understand their capabilities and limitations in solving different types of problems.
-
-The Data Analytics sessions enhanced my understanding of data preprocessing, visualization, and dashboard development using Microsoft Power BI. I learned how raw data can be transformed into meaningful insights using different visualization techniques and how business intelligence tools support data-driven decision-making in organizations.
 
 Through the Machine Learning sessions, I gained practical knowledge of the complete machine learning workflow. I understood the importance of data preprocessing, feature preparation, model training, testing, and evaluation. The practical case study also improved my confidence in using Python and its libraries for implementing basic machine learning models.
 
@@ -354,7 +330,7 @@ Overall, the internship was a valuable learning experience that strengthened my 
 
 The Artificial Intelligence Internship at Edunet Foundation was a valuable learning experience that helped me understand both the theoretical and practical aspects of modern AI technologies. Throughout the internship, I attended expert sessions conducted by academicians and industry professionals and actively implemented the practical exercises associated with each topic.
 
-The internship provided hands-on experience in Generative AI, Data Analytics using Power BI, Machine Learning, and responsible LLM-based chatbot development. Implementing these technologies helped me understand their real-world applications and improved my confidence in using various AI tools and frameworks. In particular, designing and building a \textit{Mental Health Companion Chatbot} for students brought together prompt engineering, API integration, safety-conscious design, and interactive interface development into a single meaningful project. The practical sessions also strengthened my programming, analytical thinking, and problem-solving skills.
+The internship provided hands-on experience in Generative AI, Machine Learning, and responsible LLM-based chatbot development. Implementing these technologies helped me understand their real-world applications and improved my confidence in using various AI tools and frameworks. In particular, designing and building a \textit{Mental Health Companion Chatbot} for students brought together prompt engineering, API integration, safety-conscious design, and interactive interface development into a single meaningful project. The practical sessions also strengthened my programming, analytical thinking, and problem-solving skills.
 
 Apart from the technical knowledge gained, the internship gave me an opportunity to interact with experienced professionals and understand the latest trends in Artificial Intelligence. It also highlighted the importance of continuous learning, and of designing AI systems responsibly, especially when they may be used in sensitive, human-facing contexts.
 
